@@ -25,7 +25,7 @@ function errorMessage(payload, status) {
 
 function normalizeError(error) {
   if (error instanceof TypeError) {
-    return new Error('تعذر الاتصال بواجهة اللعبة. تح��ق من الإنترنت أو إعدادات CORS.');
+    return new Error('تعذر الاتصال بواجهة اللعبة. تحقق من الإنترنت أو إعدادات CORS.');
   }
   if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
     return new Error('انتهت مهلة الاتصال بعد 20 ثانية. حاول مجدداً.');
@@ -49,7 +49,6 @@ function unwrap(payload) {
   }
   const result = response?.result?.data;
   if (result === undefined) throw new Error('رد واجهة اللعبة لا يحتوي على result.data.');
-  // Some tRPC deployments wrap the value in a `json` field.
   return result && typeof result === 'object' && Object.hasOwn(result, 'json')
     ? result.json
     : result;
@@ -77,14 +76,13 @@ function schedulePump(delay = 0) {
 function pumpQueue() {
   pruneRequestTimes();
   while (activeRequests < MAX_CONCURRENT_REQUESTS && queue.length) {
-    const task = queue[0];
     const limit = currentRateLimit();
     if (requestTimes.length >= limit) {
       const wait = Math.max(50, 60_000 - (Date.now() - requestTimes[0]));
       schedulePump(wait);
       return;
     }
-    queue.shift();
+    const task = queue.shift();
     activeRequests += 1;
     requestTimes.push(Date.now());
     execute(task).finally(() => {
@@ -98,20 +96,17 @@ async function fetchOnce(procedure, input) {
   const headers = {};
   const apiKey = getApiKey();
   if (apiKey) headers['X-API-Key'] = apiKey;
-
   const response = await fetch(urlFor(procedure, input), {
     method: 'GET',
     headers,
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
-
   let payload;
   try {
     payload = await response.json();
   } catch {
     throw new Error(`تعذر قراءة رد اللعبة (HTTP ${response.status}).`);
   }
-
   if (!response.ok) {
     const error = new Error(errorMessage(payload, response.status));
     error.status = response.status;
@@ -138,14 +133,10 @@ async function execute(task) {
   }
 }
 
-/**
- * Call a read-only War Era tRPC procedure. Requests are queued, limited to four
- * concurrent calls, and rate-limited per minute. A 429 response is retried once.
- */
+/** Call a read-only War Era tRPC procedure through the limited request queue. */
 export function call(procedure, input = {}) {
   return new Promise((resolve, reject) => {
     try {
-      // Validate before enqueueing so malformed procedure names fail immediately.
       urlFor(procedure, input);
       queue.push({ procedure, input, resolve, reject });
       pumpQueue();

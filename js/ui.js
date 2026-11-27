@@ -1,3 +1,5 @@
+import { el } from './ui.js';
+
 /** Create a DOM element and assign user/game text through textContent. */
 export function el(tagName, text, className = '') {
   const node = document.createElement(tagName);
@@ -84,7 +86,7 @@ export function listTable(items = [], options = {}) {
     }
     return String(value);
   }));
-  if (!rows.length) rows.push([options.emptyMessage ?? 'لا ت��جد بيانات متاحة']);
+  if (!rows.length) rows.push([options.emptyMessage ?? 'لا توجد بيانات متاحة']);
   const effectiveHeadings = rows[0].length === 1 && !headings.length
     ? [options.emptyHeading ?? 'البيانات']
     : headings;
