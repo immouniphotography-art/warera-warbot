@@ -1,23 +1,16 @@
-# WARBOT · War Era Intelligence
+# WARBOT · War Era dashboard
 
-Bilingual (Arabic/English), responsive, read-only War Era dashboard for player/country/unit information, active battles, market prices, an illustrative region tracker, and local rule-based analysis.
+Arabic/English static dashboard for reading and organizing War Era information. The UI includes overview, an illustrative editable world tracker, battles, country, military unit, player, market, inventory, production, local missions, diplomacy notes, rankings, events, news, and settings.
 
-## Run
+## Run / publish
 
-Open `index.html` in a modern browser, or publish the repository root with GitHub Pages. No build step or dependencies are required.
+Open `index.html` in a modern browser. There is no build step. To host with GitHub Pages, configure the repository to deploy the `main` branch from `/ (root)` in **Settings → Pages**.
 
-## Features
+## Data and limitations
 
-- Arabic RTL and English LTR interface; language selection is saved in browser storage.
-- Read-only requests to the War Era tRPC API for player, country, military unit, market prices, and active battles.
-- Manual player/battle metrics and editable illustrative map markers stored locally.
-- Market price comparisons between refreshes, stored in the browser only.
-- Local, transparent rule-based signals. This is not a hosted LLM and it does not execute game actions.
-- Optional API key kept in the current browser's local storage. Do not enter a credential on a shared device; never commit secrets.
-
-## Notes and limitations
-
-- API availability, endpoint names, response schemas, CORS policy, and identifiers are controlled by War Era and may change. The dashboard reports fetch/response errors rather than claiming live data was received.
-- The map is a user-editable, illustrative tracker; it is not an authoritative live map or geographic boundary dataset.
-- GitHub Pages serves static files only. It cannot safely hold private AI/API secrets. A real hosted language-model integration requires a separate backend that protects its key and follows the provider's terms.
-- The app is for information and analysis only and does not automate combat, trading, or other in-game actions.
+- Known read-only tRPC calls are used for player, country, military unit, item prices, and active battles. The game controls endpoint availability, response shape, CORS, and identifiers.
+- Other sections are navigational or local organization views unless you import JSON you obtained from a source you control. No fake live data is shown.
+- The world panel is an illustrative, editable tracker, not the official War Era map, geographic boundaries, or live control information.
+- Analysis signals are local rules, not a hosted LLM. GitHub Pages cannot safely store server-side AI credentials; a real AI integration requires a secure backend.
+- Optional API keys are stored in browser local storage and sent only to the configured War Era API endpoint. Do not use shared devices or commit credentials.
+- The app is read-only and does not automate combat, market orders, or other in-game actions.
