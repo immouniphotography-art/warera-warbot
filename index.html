@@ -1,40 +1,30 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14283b">
-  <meta name="description" content="غرفة عمليات WARBOT — لوحة قراءة وتحليل لبيانات War Era.">
-  <title>غرفة عمليات WARBOT</title>
-  <link rel="stylesheet" href="css/app.css">
-  <script type="module" src="js/main.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرفة عمليات WARBOT</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="page-header">
-    <h1>غرفة عمليات WARBOT</h1>
-    <p>قراءة وتحليل بيانات War Era فقط، دون تنفيذ أي فعل داخل اللعبة.</p>
-  </header>
-
-  <section id="who" class="player-picker" aria-labelledby="player-heading">
-    <h2 id="player-heading">اختيار اللاعب</h2>
-    <form id="find" class="row">
-      <label class="visually-hidden" for="q">اسم اللاعب أو رابط حسابه أو رابط إحالته</label>
-      <input id="q" name="q" autocomplete="off" placeholder="اسم اللاعب، أو رابط حسابه، أو رابط الإحالة">
-      <button class="button primary" type="submit">اختيار اللاعب</button>
-    </form>
-    <p id="current" role="status" aria-live="polite"></p>
-    <div id="results" class="row" aria-label="نتائج البحث"></div>
-  </section>
-
-  <nav id="tabs" class="tabs" role="tablist" aria-label="أقسام WARBOT"></nav>
-  <main id="main-content">
-    <p id="msg" class="status" role="status" aria-live="polite"></p>
-    <section id="out" class="panel" role="tabpanel" aria-live="polite"></section>
-  </main>
-
-  <footer class="page-footer">
-    <a href="https://app.warera.io" target="_blank" rel="noopener noreferrer">فتح War Era</a>
-    <span> · لوحة مستقلة للقراءة فقط</span>
-  </footer>
+<header><h1>غرفة عمليات WARBOT</h1><p>قراءة وتحليل بيانات War Era فقط، دون تنفيذ أي فعل داخل اللعبة.</p></header>
+<section id="who">
+<form id="find" class="row"><input id="q" aria-label="اسم اللاعب أو رابط حسابه أو رابط إحالته" placeholder="اسم اللاعب، أو رابط حسابه، أو رابط الإحالة"><button class="go">اختيار اللاعب</button></form>
+<p id="current" role="status"></p><div id="results" class="row"></div></section>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div id="tools">
+  <div class="row"><button class="go" id="load">جلب البيانات</button><a id="raw" target="_blank" rel="noopener">فتح رد اللعبة الخام</a></div>
+  <p id="msg" role="status"></p>
+</div>
+<div id="out"></div>
+<details id="manual"><summary>إدخال يدوي إذا فشل الاتصال</summary>
+<p>اضغط «فتح رد اللعبة الخام»، انسخ كل النص الظاهر، ألصقه هنا ثم اعرضه.</p>
+<textarea id="paste" aria-label="رد اللعبة"></textarea>
+<div class="row"><button id="show">عرض النص الملصق</button></div></details>
+</main>
+<footer><a href="https://app.warera.io?referrerId=6a747510448e9e05de38defa" target="_blank" rel="noopener">سجّل في War Era عبر رابط إحالة ANNABA23</a></footer>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
