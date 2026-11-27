@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرفة عمليات WARBOT</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#14283b;--land:#1e3a4f;--line:#3a5d73;--ink:#eef3ef;--mute:#a9bfca;--gold:#e8b94a;--up:#6fd08c;--down:#ff8a75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.7 Tajawal,Tahoma,sans-serif;
+background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px}
+header,main,nav{max-width:920px;margin:auto;padding:0 16px}
+h1{font:600 2rem 'Reem Kufi',Tahoma,sans-serif;margin:24px 0 4px}
+p{color:var(--mute);margin:4px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line)}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--land);border:1px solid var(--line);border-radius:4px;padding:6px 14px}
+button{cursor:pointer}
+nav button{border-radius:4px 4px 0 0;border-bottom:0}
+nav button[aria-selected=true],.go{background:var(--gold);color:#14283b;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-block:16px 48px}
+input,textarea{width:100%}
+textarea{direction:ltr;min-height:90px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;word-break:normal}
+td a{overflow-wrap:anywhere}
+.up,.down{direction:ltr;unicode-bidi:isolate}
+.up{color:var(--up)}.down{color:var(--down)}
+#msg{color:var(--gold);white-space:pre-wrap}
+a{color:var(--gold)}
+details{margin-top:20px}
+</style>
+</head>
+<body>
+<header><h1>غرفة عمليات WARBOT</h1><p>قراءة وتحليل بيانات War Era فقط، دون تنفيذ أي فعل داخل اللعبة.</p></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<div id="tools">
+  <div class="row"><button class="go" id="load">جلب البيانات</button><a id="raw" target="_blank" rel="noopener">فتح رد اللعبة الخام</a></div>
+  <p id="msg" role="status"></p>
+</div>
+<div id="out"></div>
+<details id="manual"><summary>إدخال يدوي إذا فشل الاتصال</summary>
+<p>اضغط «فتح رد اللعبة الخام»، انسخ كل النص الظاهر، ألصقه هنا ثم اعرضه.</p>
+<textarea id="paste" aria-label="رد اللعبة"></textarea>
+<div class="row"><button id="show">عرض النص الملصق</button></div></details>
+</main>
+<script>
+const UID='6a747510448e9e05de38defa',CID='683ddd2c24b5a2e114af1600',MU='6a980fef3246df715e338fc2';
+const API='https://api2.warera.io/trpc/',G='https://app.warera.io';
+const TABS={me:['حسابي','user.getUserLite',{userId:UID}],country:['دولتي','country.getCountryById',{countryId:CID}],
+mu:['وحدتي','mu.getById',{muId:MU}],market:['السوق','itemTrading.getPrices',{}],
+battles:['المعارك','battle.getBattles',{isActive:true,limit:10}],links:['روابط اللعبة'],log:['سجل الأخطاء'],key:['الإعداد']};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let tab='me',key=store.get('wb_key','');
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const url=t=>API+TABS[t][1]+'?input='+encodeURIComponent(JSON.stringify(TABS[t][2]));
+function logError(where,what){const l=store.get('wb_log',[]);l.unshift([new Date().toLocaleString('ar-DZ'),where,what]);store.set('wb_log',l.slice(0,50))}
+function table(rows,head){const t=el('table');if(head){const r=t.insertRow();head.forEach(h=>r.append(el('th',h)))}
+ rows.forEach(cells=>{const r=t.insertRow();cells.forEach(c=>{const d=r.insertCell();c instanceof Node?d.append(c):d.textContent=c})});return t}
+function flat(v,p='',rows=[]){if(v&&typeof v==='object'){for(const[k,x]of Object.entries(v))flat(x,p?p+' › '+k:k,rows)}else rows.push([p,String(v)]);return rows}
+function link(href,text){const a=el('a',text||href);a.href=href;a.target='_blank';a.rel='noopener';return a}
+function unwrap(j){if(Array.isArray(j))j=j[0];if(j?.error)throw Error(j.error.message||j.error.json?.message||'رد خطأ من اللعبة');
+ const d=j?.result?.data;if(d===undefined)throw Error('شكل الرد غير متوقع، ربما تغير بعد تحديث اللعبة');return d}
+function render(t,data){const out=$('out');out.replaceChildren();
+ if(t==='market'){const prices=Object.entries(data||{}).filter(([,v])=>typeof v==='number');
+  if(!prices.length)throw Error('لا توجد أسعار رقمية في الرد');
+  const old=store.get('wb_prices',{});
+  const rows=prices.sort().map(([k,v])=>{const b=old[k],pc=b?(v-b)/b*100:null;
+   const change=el('span',pc===null?'أول فحص':(pc>0?'+':'')+pc.toFixed(1)+'%',pc>0?'up':pc<0?'down':'');
+   const tip=pc===null||Math.abs(pc)<5?'':pc>0?'ارتفع: فكر في البيع':'انخفض: فرصة شراء محتملة';return[k,v,change,tip]});
+  store.set('wb_prices',Object.fromEntries(prices));
+  out.append(table(rows,['المورد','السعر','التغير منذ آخر فحص','ملاحظة']),el('p','الملاحظة مبنية على فرق السعر فقط.'));return}
+ if(t==='battles'){const items=Array.isArray(data)?data:data?.items;
+  if(!items)throw Error('قائمة المعارك غير موجودة في الرد');
+  if(!items.length){out.append(el('p','لا توجد معارك في الرد.'));return}
+  items.forEach(b=>{const id=b._id||b.id;const d=el('details');d.append(el('summary','معركة '+id),link(G+'/battle/'+id,'فتح في اللعبة'),table(flat(b)));out.append(d)});return}
+ out.append(table(flat(data)))}
+async function load(){const t=tab;$('msg').textContent='جار الجلب…';$('load').disabled=true;
+ try{const r=await fetch(url(t),{headers:key?{'X-API-Key':key}:{},signal:AbortSignal.timeout(20000)});
+  const j=await r.json().catch(()=>{throw Error('رد غير مقروء (HTTP '+r.status+')')});
+  if(!r.ok&&!j.error&&!j[0]?.error)throw Error('HTTP '+r.status);
+  const d=unwrap(j);if(t===tab){render(t,d);$('msg').textContent='تم التحديث '+new Date().toLocaleTimeString('ar-DZ')}}
+ catch(e){const m=e instanceof TypeError?'تعذر الاتصال. قد يكون المتصفح منع الطلب (CORS) أو الإنترنت مقطوع. استعمل الإدخال اليدوي في الأسفل.':e.message;
+  logError(TABS[t][0],m);if(t===tab){$('msg').textContent=m;$('manual').open=true}}
+ finally{$('load').disabled=false}}
+function open_(t){tab=t;[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ const isData=!!TABS[t][1],out=$('out');out.replaceChildren();$('msg').textContent='';$('paste').value='';
+ $('tools').hidden=$('manual').hidden=!isData;
+ if(isData){$('raw').href=url(t);out.append(el('p','اضغط «جلب البيانات» لعرض هذا القسم.'))}
+ if(t==='links'){const u=G+'/user/'+UID,c=G+'/country/'+CID;
+  const L=[['العالم',G+'/world'],['السوق',G+'/market'],['المتجر',G+'/shop'],['الأخبار',G+'/news'],['الترتيب',G+'/rankings'],['الأحداث',G+'/events'],['الموجز',G+'/feed'],['الإشعارات',G+'/notifications'],['القواعد',G+'/rules'],['الحزب',G+'/party/698d14134f95a485950d054a'],['الوحدة العسكرية',G+'/mu/'+MU],['الجزائر',G+'/country/6813b6d546e731854c7ac84b'],['مصر',G+'/country/6813b6d546e731854c7ac845'],['حسابي',u],['دولتي',c]];
+  Object.entries({inventory:'المخزون',account:'حساب الدعم',skills:'المهارات',missions:'المهام',milestones:'الإنجازات',league:'الرابطة',transactions:'معاملاتي',articles:'المقالات',referrals:'الإحالات',settings:'الإعدادات'}).forEach(([p,n])=>L.push([n,u+'/'+p]));
+  Object.entries({laws:'القوانين',account:'خزينة الدولة',transactions:'معاملات الدولة',donations:'التبرعات',government:'الحكومة',wars:'الحروب',elections:'الانتخابات',citizenship:'المواطنة',regions:'المناطق',citizens:'المواطنون',stateArmies:'جيوش الدولة',contracts:'العقود'}).forEach(([p,n])=>L.push([n,c+'/'+p]));
+  out.append(table(L.map(([n,h])=>[n,link(h)])))}
+ if(t==='log'){const l=store.get('wb_log',[]);if(!l.length){out.append(el('p','لا أخطاء مسجلة.'));return}
+  const text=l.map(x=>x.join(' | ')).join('\n'),area=el('textarea');area.value=text;area.readOnly=true;area.setAttribute('aria-label','سجل الأخطاء');
+  const clear=el('button','مسح السجل');clear.onclick=()=>{store.set('wb_log',[]);open_('log')};
+  out.append(el('p','انسخ النص وأرسله لتحليل الخطأ.'),area,clear)}
+ if(t==='key'){const i=el('input');i.type='password';i.value=key;i.setAttribute('aria-label','مفتاح API');
+  const s=el('button','حفظ المفتاح');s.onclick=()=>{key=i.value.trim();store.set('wb_key',key);s.textContent='حُفظ المفتاح'};
+  out.append(el('p','مفتاح War Era اختياري. يُحفظ في هذا المتصفح فقط ويُرسل إلى api2.warera.io وحده. لا تشارك هذا المتصفح أو المفتاح.'),i,el('div',undefined,'row'),s)}}
+Object.entries(TABS).forEach(([t,v])=>{const b=el('button',v[0]);b.dataset.t=t;b.role='tab';b.onclick=()=>open_(t);$('tabs').append(b)});
+$('load').onclick=load;
+$('show').onclick=()=>{try{render(tab,unwrap(JSON.parse($('paste').value)));$('msg').textContent='عُرض النص الملصق.'}
+ catch(e){const m=e instanceof SyntaxError?'النص ليس JSON كاملاً. انسخ الصفحة كلها.':e.message;$('msg').textContent=m;logError(TABS[tab][0],m)}};
+open_('me');
+</script>
+</body>
+</html>

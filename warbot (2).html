@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WARBOT v2</title><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --f:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:8px;
+  --s0:#0d1117;--s1:#161b27;--s2:#1c2233;
+  --bd:rgba(255,255,255,0.07);--bds:rgba(255,255,255,0.14);
+  --tp:#e2e8f0;--ts:#94a3b8;--tm:#4b5571;
+  --tg:#4ade80;--fg:#22c55e;--bg:rgba(34,197,94,.09);--og:rgba(34,197,94,.22);
+  --tr:#f87171;--fr:#ef4444;--br:rgba(239,68,68,.09);--or:rgba(239,68,68,.22);
+  --tw:#fbbf24;--fw:#f59e0b;--bw:rgba(245,158,11,.09);--ow:rgba(245,158,11,.22);
+  --nw:#0d1117;
+  --tb:#60a5fa;--fb:#3b82f6;--ob:#fff;
+  --tv:#a78bfa;--fv:#8b5cf6;
+}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --f:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:8px;
+  --s0:#0d1117;--s1:#161b27;--s2:#1c2233;
+  --bd:rgba(255,255,255,0.07);--bds:rgba(255,255,255,0.14);
+  --tp:#e2e8f0;--ts:#94a3b8;--tm:#4b5571;
+  --tg:#4ade80;--fg:#22c55e;--bg:rgba(34,197,94,.09);--og:rgba(34,197,94,.22);
+  --tr:#f87171;--fr:#ef4444;--br:rgba(239,68,68,.09);--or:rgba(239,68,68,.22);
+  --tw:#fbbf24;--fw:#f59e0b;--bw:rgba(245,158,11,.09);--ow:rgba(245,158,11,.22);
+  --nw:#0d1117;
+  --tb:#60a5fa;--fb:#3b82f6;--ob:#fff;
+  --tv:#a78bfa;--fv:#8b5cf6;
+}}:root[data-theme="dark"]{
+  --f:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:8px;
+  --s0:#0d1117;--s1:#161b27;--s2:#1c2233;
+  --bd:rgba(255,255,255,0.07);--bds:rgba(255,255,255,0.14);
+  --tp:#e2e8f0;--ts:#94a3b8;--tm:#4b5571;
+  --tg:#4ade80;--fg:#22c55e;--bg:rgba(34,197,94,.09);--og:rgba(34,197,94,.22);
+  --tr:#f87171;--fr:#ef4444;--br:rgba(239,68,68,.09);--or:rgba(239,68,68,.22);
+  --tw:#fbbf24;--fw:#f59e0b;--bw:rgba(245,158,11,.09);--ow:rgba(245,158,11,.22);
+  --nw:#0d1117;
+  --tb:#60a5fa;--fb:#3b82f6;--ob:#fff;
+  --tv:#a78bfa;--fv:#8b5cf6;
+}html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body,#root{height:100%}body{background:var(--s0);margin:0}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+</head><body><div id="root"></div>
+<script>(function(){
+"use strict";
+const { useState, useRef, useEffect, useCallback } = React;
+const _ic = (g) => ({ size = 16, color }) => React.createElement("span", { style: { fontSize: size, color, lineHeight: 1, display: "inline-block" } }, g);
+const Sword = _ic("⚔"), Bot = _ic("🤖"), Users = _ic("👥"), TrendingUp = _ic("📈"), Handshake = _ic("🤝"), AlertTriangle = _ic("⚠"), CheckCircle2 = _ic("✔"), Send = _ic("➤"), Swords = _ic("⚔"), Trash2 = _ic("🗑"), X = _ic("✕"), User = _ic("👤"), Copy = _ic("⧉"), Map = _ic("🗺"), Flag = _ic("⚑"), Shield = _ic("🛡"), Wifi = _ic("📶"), WifiOff = _ic("⛔");
+window.storage = { get: async (k) => { try {
+        const v = localStorage.getItem(k);
+        return v == null ? null : { key: k, value: v };
+    }
+    catch (e) {
+        return null;
+    } }, set: async (k, v) => { try {
+        localStorage.setItem(k, v);
+    }
+    catch (e) { } return null; } };
+/* ─── CSS ──────────────────────────────────────────────────────── */
+const CSS = `
+:root{
+  --f:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:8px;
+  --s0:#0d1117;--s1:#161b27;--s2:#1c2233;
+  --bd:rgba(255,255,255,0.07);--bds:rgba(255,255,255,0.14);
+  --tp:#e2e8f0;--ts:#94a3b8;--tm:#4b5571;
+  --tg:#4ade80;--fg:#22c55e;--bg:rgba(34,197,94,.09);--og:rgba(34,197,94,.22);
+  --tr:#f87171;--fr:#ef4444;--br:rgba(239,68,68,.09);--or:rgba(239,68,68,.22);
+  --tw:#fbbf24;--fw:#f59e0b;--bw:rgba(245,158,11,.09);--ow:rgba(245,158,11,.22);
+  --nw:#0d1117;
+  --tb:#60a5fa;--fb:#3b82f6;--ob:#fff;
+  --tv:#a78bfa;--fv:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--s0);}
+input,select,button,textarea{font-family:var(--f);}
+select option{background:var(--s1);}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--bds);border-radius:2px;}
+.scr{overflow-y:auto;}
+`;
+/* ─── i18n ─────────────────────────────────────────────────────── */
+const TR = {
+    ar: {
+        sw: "مرحباً في WARBOT v2", ss: "أدخل بياناتك لتجربة مخصصة", su: "اسم المستخدم في اللعبة", si: "معرّف اللاعب (ID)", sc: "دولتك في اللعبة", sd: "حساب Discord", sm: "للتواصل داخل اللعبة", sgo: "ابدأ ←",
+        ta: "ذكاء", tc: "الدولة", tm_: "الخريطة", tb_: "المعركة", tp_: "ملف",
+        ap: "سؤالك الاستراتيجي...", an: "جاري التحليل...",
+        b1: "هجوم؟", b2: "تقرير", b3: "النشاط", b4: "استراتيجية", b5: "التحالفات", b6: "التطوير", b7: "العدو", b8: "خطة 3س",
+        q1: "هل أهاجم أم أدافع الآن؟ قرار واضح مع تبرير بالأرقام.",
+        q2: "تقرير شامل: هل سننتصر؟ الاحتمال والعوامل الحاسمة.",
+        q3: "خطة إدارة النشاط المثلى. كم أصرف ومتى بالضبط؟",
+        q4: "استراتيجية كاملة للفوز. خطوات ملموسة وأولوية.",
+        q5: "تحليل التحالفات. من الأنفع دبلوماسياً الآن؟",
+        q6: "أولويات تطوير الدولة. ماذا أفعل أولاً للتقدم؟",
+        q7: "حلل الخصم. نقاط ضعفه وكيف أستغلها في المعركة؟",
+        q8: "خطة ساعة بساعة لـ 3 ساعات القادمة من اللعب.",
+        ct: "إدارة الدولة", cs: "إحصائيات الدولة", cz: "مواطنون", cw: "ضرر/أسبوع", cd: "تطوير", ca: "تحالفات", cp: "ميثاق دفاع", cr: "حروب",
+        tt: "المهام والتنظيم", ta_: "+ مهمة جديدة", tp: "وصف المهمة أو الهدف...", tpr: "الأولوية",
+        ph: "عالية", pm: "متوسطة", pl: "منخفضة",
+        te: "لا توجد مهام. أضف مهمة لبدء التنظيم.",
+        sv: "حفظ", cn_: "إلغاء",
+        mt: "الخريطة التكتيكية العالمية",
+        lt: "مناطق المعركة", la: "+ إضافة منطقة", le: "انقر على الخريطة لإضافة منطقة.",
+        tn: "اسم المنطقة", ts_: "الوضع", tmd: "ضرري (M)", ted: "ضرر العدو (M)",
+        so: "منطقتي", sal: "حليف", se: "عدو", sn: "محايد", sw_: "حرب",
+        btt: "بيانات المعركة", bmy: "إحصائياتي",
+        bn: "اسم المعركة", bm: "فريقي (مع العلم)", be: "الخصم (مع العلم)",
+        bmp: "نسبتي %", bep: "نسبة الخصم %", bmd: "ضرري (M)", bed: "ضرر الخصم (M)",
+        brd: "الجولة", btm: "الوقت المتبقي", bmo: "وضع القتال",
+        bat: "هجوم", bdf: "دفاع",
+        bhp: "الصحة %", ben_: "النشاط", bwp: "الأسلحة", bmn: "المال",
+        ptt: "ملف اللاعب", lgs: "اللغة",
+        gct: "ربط اللعبة مباشرة",
+        gci: "⚠️ الاتصال المباشر يتطلب رمز Bearer Token. إليك الخطوات:",
+        gs1: "١. افتح app.warera.io في متصفح الحاسوب (Chrome أو Firefox)",
+        gs2: "٢. اضغط F12 لفتح أدوات المطور ← تبويب Network",
+        gs3: "٣. فلتر XHR أو Fetch ← قم بأي إجراء في اللعبة",
+        gs4: "٤. اختر أي طلب ← Headers ← ابحث عن Authorization",
+        gs5: "٥. انسخ كل ما يأتي بعد Bearer وأدخله أدناه:",
+        gct_: "Bearer Token", gtr: "جرب الاتصال",
+        gok: "✅ متصل بنجاح", gcr: "⛔ محجوب CORS — أدخل البيانات يدوياً",
+        gfl: "❌ فشل الاتصال", gtg: "...",
+        prf: "رابط إحالتي", pcp: "نسخ", ped: "تعديل الملف", prs: "إعادة الإعداد",
+        psv: "حفظ", psd: "تم الحفظ ✓",
+        iw: "متقدم", il: "متأخر",
+        nt: "تنبيه البيانات تُستخدم تلقائياً في كل سؤال للذكاء الاصطناعي.",
+    },
+    fr: {
+        sw: "Bienvenue dans WARBOT v2", ss: "Entrez vos données pour une expérience personnalisée", su: "Pseudo en jeu", si: "ID Joueur", sc: "Ton pays en jeu", sd: "Compte Discord", sm: "Contact en jeu", sgo: "Démarrer →",
+        ta: "IA", tc: "Pays", tm_: "Carte", tb_: "Bataille", tp_: "Profil",
+        ap: "Ta question stratégique...", an: "Analyse en cours...",
+        b1: "Attaquer?", b2: "Bilan", b3: "Énergie", b4: "Stratégie", b5: "Alliances", b6: "Développement", b7: "Ennemi", b8: "Plan 3h",
+        q1: "Dois-je attaquer ou défendre? Décision claire avec justification.",
+        q2: "Bilan complet: va-t-on gagner? Probabilité et facteurs décisifs.",
+        q3: "Plan de gestion d'énergie optimal. Combien dépenser et quand?",
+        q4: "Stratégie complète pour gagner. Étapes concrètes et prioritaires.",
+        q5: "Analyse alliances et pactes. Qui est le plus utile diplomatiquement?",
+        q6: "Priorités de développement. Que faire en premier pour progresser?",
+        q7: "Analyse l'adversaire. Points faibles à exploiter dans cette bataille?",
+        q8: "Planning heure par heure pour les 3 prochaines heures.",
+        ct: "Gestion du Pays", cs: "Statistiques Pays", cz: "Citoyens", cw: "Dmg/sem", cd: "Dev", ca: "Alliances", cp: "Pacte défense", cr: "Guerres",
+        tt: "Tâches & Organisation", ta_: "+ Nouvelle tâche", tp: "Description de la tâche...", tpr: "Priorité",
+        ph: "Haute", pm: "Moyenne", pl: "Basse",
+        te: "Aucune tâche. Ajoutez-en une pour commencer.",
+        sv: "Enregistrer", cn_: "Annuler",
+        mt: "Carte Tactique Mondiale",
+        lt: "Zones de Combat", la: "+ Ajouter zone", le: "Cliquez la carte pour ajouter un territoire.",
+        tn: "Nom du territoire", ts_: "Statut", tmd: "Mes dégâts (M)", ted: "Dégâts ennemis (M)",
+        so: "Mon territoire", sal: "Allié", se: "Ennemi", sn: "Neutre", sw_: "En guerre",
+        btt: "Données de Bataille", bmy: "Mes Stats",
+        bn: "Nom de la bataille", bm: "Mon équipe (avec drapeau)", be: "Équipe ennemie (avec drapeau)",
+        bmp: "Mon % ", bep: "% ennemi", bmd: "Mes dégâts (M)", bed: "Dégâts ennemis (M)",
+        brd: "Round", btm: "Temps restant", bmo: "Mode de combat",
+        bat: "Attaque", bdf: "Défense",
+        bhp: "HP %", ben_: "Énergie", bwp: "Armes", bmn: "Argent",
+        ptt: "Profil Joueur", lgs: "Langue",
+        gct: "Connexion directe au jeu",
+        gci: "⚠️ La connexion directe nécessite un Bearer Token. Voici les étapes:",
+        gs1: "1. Ouvre app.warera.io sur PC (Chrome ou Firefox)",
+        gs2: "2. Appuie F12 → Onglet Network",
+        gs3: "3. Filtre XHR ou Fetch → Effectue une action dans le jeu",
+        gs4: "4. Clique sur une requête → Headers → cherche Authorization",
+        gs5: "5. Copie tout ce qui suit 'Bearer ' et colle ici:",
+        gct_: "Bearer Token", gtr: "Tenter connexion",
+        gok: "✅ Connecté!", gcr: "⛔ CORS bloqué — Saisir manuellement",
+        gfl: "❌ Connexion échouée", gtg: "...",
+        prf: "Mon lien de parrainage", pcp: "Copier", ped: "Modifier profil", prs: "Réinitialiser",
+        psv: "Enregistrer", psd: "Enregistré ✓",
+        iw: "En avance", il: "En retard",
+        nt: "Les données sont envoyées automatiquement à l'IA à chaque question.",
+    },
+    en: {
+        sw: "Welcome to WARBOT v2", ss: "Enter your details for a personalized experience", su: "In-game username", si: "Player ID", sc: "Your in-game country", sd: "Discord account", sm: "In-game contact", sgo: "Start →",
+        ta: "AI", tc: "Country", tm_: "Map", tb_: "Battle", tp_: "Profile",
+        ap: "Your strategic question...", an: "Analyzing...",
+        b1: "Attack?", b2: "Report", b3: "Energy", b4: "Strategy", b5: "Alliances", b6: "Development", b7: "Enemy", b8: "3h Plan",
+        q1: "Should I attack or defend now? Clear decision with numbers.",
+        q2: "Full report: will we win? Probability and key factors.",
+        q3: "Optimal energy management plan. How much to spend and when?",
+        q4: "Complete strategy to win this battle. Concrete priority steps.",
+        q5: "Alliance analysis. Who is most useful diplomatically right now?",
+        q6: "Country development priorities. What to do first to progress?",
+        q7: "Analyze the enemy. Weaknesses to exploit in this battle?",
+        q8: "Hour-by-hour plan for the next 3 hours of gameplay.",
+        ct: "Country Management", cs: "Country Stats", cz: "Citizens", cw: "Dmg/week", cd: "Dev", ca: "Alliances", cp: "Defense pact", cr: "Wars",
+        tt: "Tasks & Organization", ta_: "+ New task", tp: "Task description or goal...", tpr: "Priority",
+        ph: "High", pm: "Medium", pl: "Low",
+        te: "No tasks. Add one to start organizing.",
+        sv: "Save", cn_: "Cancel",
+        mt: "World Tactical Map",
+        lt: "Battle Zones", la: "+ Add zone", le: "Click the map to add a territory.",
+        tn: "Territory name", ts_: "Status", tmd: "My damage (M)", ted: "Enemy damage (M)",
+        so: "Mine", sal: "Ally", se: "Enemy", sn: "Neutral", sw_: "War",
+        btt: "Battle Data", bmy: "My Stats",
+        bn: "Battle name", bm: "My team (with flag)", be: "Enemy team (with flag)",
+        bmp: "My %", bep: "Enemy %", bmd: "My damage (M)", bed: "Enemy damage (M)",
+        brd: "Round", btm: "Time remaining", bmo: "Combat mode",
+        bat: "Attack", bdf: "Defense",
+        bhp: "HP %", ben_: "Energy", bwp: "Weapons", bmn: "Money",
+        ptt: "Player Profile", lgs: "Language",
+        gct: "Direct Game Connection",
+        gci: "⚠️ Direct connection requires a Bearer Token. Here are the steps:",
+        gs1: "1. Open app.warera.io on PC (Chrome or Firefox)",
+        gs2: "2. Press F12 → Network tab",
+        gs3: "3. Filter XHR or Fetch → Perform any action in the game",
+        gs4: "4. Click a request → Headers → look for Authorization",
+        gs5: "5. Copy everything after 'Bearer ' and paste below:",
+        gct_: "Bearer Token", gtr: "Try Connection",
+        gok: "✅ Connected!", gcr: "⛔ CORS blocked — Enter data manually",
+        gfl: "❌ Connection failed", gtg: "...",
+        prf: "My referral link", pcp: "Copy", ped: "Edit profile", prs: "Reset setup",
+        psv: "Save", psd: "Saved ✓",
+        iw: "Winning", il: "Losing",
+        nt: "Data is automatically sent to AI with every question.",
+    },
+};
+/* ─── World Countries ─────────────────────────────────────────── */
+const WC = [
+    { id: "pt", f: "🇵🇹", n: "Portugal", x: 302, y: 165 }, { id: "es", f: "🇪🇸", n: "España", x: 318, y: 160 },
+    { id: "fr", f: "🇫🇷", n: "France", x: 334, y: 148 }, { id: "gb", f: "🇬🇧", n: "UK", x: 326, y: 128 },
+    { id: "de", f: "🇩🇪", n: "Germany", x: 350, y: 132 }, { id: "it", f: "🇮🇹", n: "Italy", x: 360, y: 154 },
+    { id: "pl", f: "🇵🇱", n: "Poland", x: 368, y: 124 }, { id: "ua", f: "🇺🇦", n: "Ukraine", x: 386, y: 128 },
+    { id: "ru", f: "🇷🇺", n: "Russia", x: 462, y: 95 }, { id: "tr", f: "🇹🇷", n: "Turkey", x: 404, y: 152 },
+    { id: "ro", f: "🇷🇴", n: "Romania", x: 378, y: 140 }, { id: "rs", f: "🇷🇸", n: "Serbia", x: 368, y: 142 },
+    { id: "ma", f: "🇲🇦", n: "Maroc", x: 314, y: 180 }, { id: "dz", f: "🇩🇿", n: "Algérie", x: 330, y: 182 },
+    { id: "tn", f: "🇹🇳", n: "Tunisie", x: 348, y: 173 }, { id: "ly", f: "🇱🇾", n: "Libya", x: 364, y: 180 },
+    { id: "eg", f: "🇪🇬", n: "Egypt", x: 386, y: 182 }, { id: "sa", f: "🇸🇦", n: "Saudi", x: 414, y: 196 },
+    { id: "ir", f: "🇮🇷", n: "Iran", x: 438, y: 170 }, { id: "iq", f: "🇮🇶", n: "Iraq", x: 424, y: 172 },
+    { id: "ng", f: "🇳🇬", n: "Nigeria", x: 348, y: 232 }, { id: "et", f: "🇪🇹", n: "Ethiopia", x: 396, y: 232 },
+    { id: "za", f: "🇿🇦", n: "S.Africa", x: 368, y: 300 }, { id: "sd", f: "🇸🇩", n: "Sudan", x: 386, y: 212 },
+    { id: "ml", f: "🇲🇱", n: "Mali", x: 332, y: 216 }, { id: "cm", f: "🇨🇲", n: "Cameroun", x: 356, y: 238 },
+    { id: "pk", f: "🇵🇰", n: "Pakistan", x: 462, y: 180 }, { id: "in", f: "🇮🇳", n: "India", x: 478, y: 202 },
+    { id: "cn", f: "🇨🇳", n: "China", x: 544, y: 162 }, { id: "mn", f: "🇲🇳", n: "Mongolia", x: 540, y: 132 },
+    { id: "jp", f: "🇯🇵", n: "Japan", x: 600, y: 155 }, { id: "kr", f: "🇰🇷", n: "Korea", x: 587, y: 158 },
+    { id: "kz", f: "🇰🇿", n: "Kazakhstan", x: 472, y: 130 }, { id: "vn", f: "🇻🇳", n: "Vietnam", x: 562, y: 212 },
+    { id: "th", f: "🇹🇭", n: "Thailand", x: 550, y: 210 }, { id: "id", f: "🇮🇩", n: "Indonesia", x: 576, y: 252 },
+    { id: "mm", f: "🇲🇲", n: "Myanmar", x: 546, y: 202 }, { id: "af", f: "🇦🇫", n: "Afghanistan", x: 454, y: 168 },
+    { id: "us", f: "🇺🇸", n: "USA", x: 140, y: 148 }, { id: "ca", f: "🇨🇦", n: "Canada", x: 142, y: 114 },
+    { id: "mx", f: "🇲🇽", n: "Mexico", x: 126, y: 192 }, { id: "br", f: "🇧🇷", n: "Brasil", x: 206, y: 270 },
+    { id: "ar", f: "🇦🇷", n: "Argentina", x: 190, y: 320 }, { id: "co", f: "🇨🇴", n: "Colombia", x: 175, y: 240 },
+    { id: "au", f: "🇦🇺", n: "Australia", x: 600, y: 310 },
+];
+const SC = {
+    own: { c: "#22c55e", r: "rgba(34,197,94,.2)", k: "so" },
+    ally: { c: "#60a5fa", r: "rgba(96,165,250,.2)", k: "sal" },
+    enemy: { c: "#ef4444", r: "rgba(239,68,68,.2)", k: "se" },
+    war: { c: "#f59e0b", r: "rgba(245,158,11,.2)", k: "sw_" },
+    neutral: { c: "#6b7280", r: "rgba(107,114,128,.12)", k: "sn" },
+};
+/* ─── System Prompt ───────────────────────────────────────────── */
+function buildSYS(lang, pf, pl, bt, hc, tasks) {
+    const tks = tasks.slice(0, 6).map(t => `- [${t.done ? "✓" : "○"}] ${t.text} (${t.priority})`).join("\n") || "—";
+    const rpl = lang === "fr" ? "الفرنسية" : lang === "en" ? "الإنجليزية" : "العربية";
+    return `أنت WARBOT v2، مساعد استراتيجي متقدم للعبة War Era (warera.io).
+
+[اللاعب]
+الاسم: ${pf.username || "?"} | ID: ${pf.gameId || "?"} | الدولة في اللعبة: ${pf.country || "?"}
+HP: ${pl.hp}% | نشاط: ${pl.energy} | أسلحة: ${pl.weapons} | ثروة: ${pl.money}
+ضرر إجمالي: ${pl.totalDmg} | ضرر أسبوعي: ${pl.weeklyDmg} | أراضي: ${pl.land}
+
+[المعركة الحالية]
+${bt.name || "لا توجد معركة"} | جولة ${bt.round} | متبقي ${bt.timeLeft || "—"}
+${bt.myTeam || "فريقي"}: ${bt.myPct}% (${bt.myDmg}M) مقابل ${bt.enemyTeam || "الخصم"}: ${bt.enemyPct}% (${bt.enemyDmg}M)
+الوضع: ${bt.mode === "attack" ? "هجوم" : "دفاع"}
+
+[الدولة: ${hc.name || "?"}]
+مواطنون: ${hc.citizens} | تطوير: ${hc.dev} | تحالفات: ${hc.alliances} | مواثيق: ${hc.mdp} | حروب: ${hc.wars} | ضرر/أسبوع: ${hc.weeklyDmg}M
+
+[المهام الجارية]
+${tks}
+
+[قواعد اللعبة الأساسية]
+- هاجم إذا: HP > 60%، نشاط > 15، الفارق في صالحك أو < 12%
+- دافع إذا: HP < 40%، نشاط < 10، أو منطقة حيوية مهددة
+- فعّل التعزيزات في آخر جولة للتأثير الأقصى
+- لا تبدد النشاط في معركة خاسرة بوضوح
+- المواثيق (MDP) تحمي حدودك أثناء انشغالك بالحرب
+
+أجب بـ${rpl}. كن مباشراً ودقيقاً وقابلاً للتطبيق فوراً. استخدم الأرقام والبيانات.`;
+}
+/* ─── Helpers ─────────────────────────────────────────────────── */
+function Bar({ v, max = 100, col }) {
+    const p = Math.min(100, Math.max(0, (v / max) * 100));
+    return React.createElement("div", { style: { height: 5, background: "var(--bd)", borderRadius: 3, overflow: "hidden" } },
+        React.createElement("div", { style: { width: `${p}%`, height: "100%", background: col, borderRadius: 3 } }));
+}
+function Chip({ Icon, value, label, col }) {
+    return React.createElement("div", { style: { flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: "8px 2px", background: "var(--s1)", borderRadius: "var(--r)", border: "0.5px solid var(--bd)" } },
+        React.createElement(Icon, { size: 13, color: col }),
+        React.createElement("span", { style: { fontSize: 11, fontWeight: 500, color: col } }, value),
+        React.createElement("span", { style: { fontSize: 9, color: "var(--tm)", textAlign: "center" } }, label));
+}
+function Fld({ label, value, onChange, type = "text", ph = "" }) {
+    return React.createElement("div", { style: { marginBottom: 9 } },
+        React.createElement("label", { style: { display: "block", fontSize: 11, color: "var(--ts)", marginBottom: 3 } }, label),
+        React.createElement("input", { type: type, value: value, placeholder: ph, step: type === "number" ? "any" : undefined, onChange: e => onChange(type === "number" ? (parseFloat(e.target.value) || 0) : e.target.value), style: { width: "100%", padding: "7px 10px", fontSize: 12, border: "0.5px solid var(--bd)", borderRadius: "var(--r)", background: "var(--s0)", color: "var(--tp)", outline: "none" } }));
+}
+function Sel({ label, value, onChange, opts }) {
+    return React.createElement("div", { style: { marginBottom: 9 } },
+        React.createElement("label", { style: { display: "block", fontSize: 11, color: "var(--ts)", marginBottom: 3 } }, label),
+        React.createElement("select", { value: value, onChange: e => onChange(e.target.value), style: { width: "100%", padding: "7px 10px", fontSize: 12, border: "0.5px solid var(--bd)", borderRadius: "var(--r)", background: "var(--s0)", color: "var(--tp)", outline: "none" } }, opts.map(o => React.createElement("option", { key: o.v, value: o.v }, o.l))));
+}
+function MD({ text }) {
+    if (!text)
+        return null;
+    return React.createElement("div", { style: { fontSize: 13, lineHeight: 1.65, color: "var(--tp)" } }, text.split("\n").map((line, i) => {
+        if (!line.trim())
+            return React.createElement("div", { key: i, style: { height: 4 } });
+        const blt = /^[-•*] /.test(line);
+        const raw = blt ? line.slice(2) : line;
+        const parts = raw.split(/(\*\*[^*]+\*\*)/g).map((p, j) => /^\*\*[^*]+\*\*$/.test(p)
+            ? React.createElement("strong", { key: j, style: { color: "var(--tw)", fontWeight: 500 } }, p.slice(2, -2))
+            : React.createElement("span", { key: j }, p));
+        return React.createElement("div", { key: i, style: { marginBottom: 2 } },
+            blt && React.createElement("span", { style: { color: "var(--tw)", marginRight: 4 } }, "\u203A"),
+            parts);
+    }));
+}
+/* ─── Setup Screen ────────────────────────────────────────────── */
+function Setup({ onDone, lang, setLang }) {
+    const t = TR[lang];
+    const [f, sf] = useState({ username: "", gameId: "", country: "", discord: "", ingame: "" });
+    const s = k => v => sf(x => ({ ...x, [k]: v }));
+    return React.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", padding: 20, gap: 18 } },
+        React.createElement("div", { style: { textAlign: "center" } },
+            React.createElement("div", { style: { width: 52, height: 52, borderRadius: 12, background: "var(--bw)", border: "0.5px solid var(--ow)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" } },
+                React.createElement(Sword, { size: 26, color: "var(--tw)" })),
+            React.createElement("div", { style: { fontSize: 18, fontWeight: 500 } }, t.sw),
+            React.createElement("div", { style: { fontSize: 11, color: "var(--ts)", marginTop: 3 } }, t.ss)),
+        React.createElement("div", { style: { width: "100%", maxWidth: 370, background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 18 } },
+            React.createElement(Fld, { label: t.su, value: f.username, onChange: s("username") }),
+            React.createElement(Fld, { label: t.si, value: f.gameId, onChange: s("gameId"), ph: "ex: 123456" }),
+            React.createElement(Fld, { label: t.sc, value: f.country, onChange: s("country"), ph: "Algeria, Libya..." }),
+            React.createElement(Fld, { label: t.sd, value: f.discord, onChange: s("discord"), ph: "username#0000" }),
+            React.createElement(Fld, { label: t.sm, value: f.ingame, onChange: s("ingame"), ph: "in-game name" })),
+        React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center" } }, ["ar", "fr", "en"].map(l => React.createElement("button", { key: l, onClick: () => setLang(l), style: { padding: "4px 12px", fontSize: 11, background: lang === l ? "var(--fw)" : "var(--s1)", color: lang === l ? "var(--nw)" : "var(--ts)", border: `0.5px solid ${lang === l ? "var(--fw)" : "var(--bd)"}`, borderRadius: 14, cursor: "pointer" } }, l === "ar" ? "عربي" : l === "fr" ? "Français" : "English"))),
+        React.createElement("button", { onClick: () => f.username.trim() && onDone(f), disabled: !f.username.trim(), style: { padding: "10px 32px", background: "var(--fw)", color: "var(--nw)", border: "none", borderRadius: 20, fontSize: 13, fontWeight: 500, cursor: f.username.trim() ? "pointer" : "not-allowed", opacity: f.username.trim() ? 1 : 0.5 } }, t.sgo));
+}
+/* ─── AI Tab ──────────────────────────────────────────────────── */
+function AITab({ chat, ask, loading, input, setInput, chatEnd, lang }) {
+    const t = TR[lang];
+    const btns = [
+        { l: t.b1, q: t.q1 }, { l: t.b2, q: t.q2 }, { l: t.b3, q: t.q3 }, { l: t.b4, q: t.q4 },
+        { l: t.b5, q: t.q5 }, { l: t.b6, q: t.q6 }, { l: t.b7, q: t.q7 }, { l: t.b8, q: t.q8 },
+    ];
+    return React.createElement("div", { style: { display: "flex", flexDirection: "column", height: "100%", minHeight: 0 } },
+        React.createElement("div", { style: { padding: "7px 10px", borderBottom: "0.5px solid var(--bd)", display: "flex", gap: 5, flexWrap: "wrap", background: "var(--s1)", flexShrink: 0 } }, btns.map(b => React.createElement("button", { key: b.l, onClick: () => ask(b.q), disabled: loading, style: { padding: "3px 9px", fontSize: 11, background: "var(--s2)", color: loading ? "var(--tm)" : "var(--tp)", border: "0.5px solid var(--bd)", borderRadius: 12, cursor: loading ? "not-allowed" : "pointer" } }, b.l))),
+        React.createElement("div", { className: "scr", style: { flex: 1, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 10, minHeight: 0 } },
+            chat.map((m, i) => (React.createElement("div", { key: i, style: { display: "flex", flexDirection: m.role === "user" ? "row-reverse" : "row", gap: 7, alignItems: "flex-start" } },
+                m.role === "ai" && React.createElement("div", { style: { width: 28, height: 28, borderRadius: "50%", background: "var(--bw)", border: "0.5px solid var(--ow)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 } },
+                    React.createElement(Bot, { size: 13, color: "var(--tw)" })),
+                React.createElement("div", { style: { maxWidth: "85%", padding: "8px 11px", borderRadius: m.role === "user" ? "12px 12px 2px 12px" : "12px 12px 12px 2px", background: m.role === "user" ? "var(--fb)" : "var(--s1)", border: m.role === "user" ? "none" : "0.5px solid var(--bd)" } }, m.role === "ai" ? React.createElement(MD, { text: m.text }) : React.createElement("div", { style: { color: "var(--ob)", fontSize: 13 } }, m.text))))),
+            loading && React.createElement("div", { style: { display: "flex", gap: 7, alignItems: "flex-start" } },
+                React.createElement("div", { style: { width: 28, height: 28, borderRadius: "50%", background: "var(--bw)", border: "0.5px solid var(--ow)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 } },
+                    React.createElement(Bot, { size: 13, color: "var(--tw)" })),
+                React.createElement("div", { style: { padding: "10px 14px", background: "var(--s1)", border: "0.5px solid var(--bd)", borderRadius: "12px 12px 12px 2px", display: "flex", gap: 5, alignItems: "center" } },
+                    [0.9, 0.55, 0.25].map((o, i) => React.createElement("div", { key: i, style: { width: 5, height: 5, borderRadius: "50%", background: "var(--fw)", opacity: o } })),
+                    React.createElement("span", { style: { fontSize: 11, color: "var(--tm)", marginLeft: 4 } }, t.an))),
+            React.createElement("div", { ref: chatEnd })),
+        React.createElement("div", { style: { padding: "8px 10px", borderTop: "0.5px solid var(--bd)", display: "flex", gap: 7, flexShrink: 0 } },
+            React.createElement("input", { value: input, onChange: e => setInput(e.target.value), onKeyDown: e => { if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    ask(input);
+                } }, placeholder: t.ap, disabled: loading, style: { flex: 1, padding: "8px 13px", fontSize: 12, border: "0.5px solid var(--bds)", borderRadius: 18, background: "var(--s1)", color: "var(--tp)", outline: "none" } }),
+            React.createElement("button", { onClick: () => ask(input), disabled: loading || !input.trim(), style: { width: 36, height: 36, borderRadius: "50%", background: loading || !input.trim() ? "var(--s1)" : "var(--fw)", border: "0.5px solid var(--bd)", cursor: loading || !input.trim() ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 } },
+                React.createElement(Send, { size: 14, color: loading || !input.trim() ? "var(--tm)" : "var(--nw)" }))));
+}
+/* ─── Country Tab ─────────────────────────────────────────────── */
+function CountryTab({ hc, setHc, tasks, setTasks, lang }) {
+    const t = TR[lang];
+    const [showForm, setSF] = useState(false);
+    const [showEdit, setSE] = useState(false);
+    const [nw, sNw] = useState({ text: "", priority: "med" });
+    const h = k => v => setHc(x => ({ ...x, [k]: v }));
+    const prioC = { high: "var(--tr)", med: "var(--tw)", low: "var(--tb)" };
+    const addTask = () => {
+        if (!nw.text.trim())
+            return;
+        setTasks(p => [...p, { id: Date.now(), ...nw, done: false }]);
+        sNw({ text: "", priority: "med" });
+        setSF(false);
+    };
+    return React.createElement("div", { className: "scr", style: { padding: 14, display: "flex", flexDirection: "column", gap: 12 } },
+        React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+            React.createElement("div", { style: { fontSize: 14, fontWeight: 500 } }, t.ct),
+            React.createElement("button", { onClick: () => setSE(!showEdit), style: { padding: "3px 10px", fontSize: 11, background: "var(--s2)", color: "var(--tp)", border: "0.5px solid var(--bd)", borderRadius: 8, cursor: "pointer" } }, showEdit ? t.cn_ : "✏️")),
+        !showEdit && React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 14 } },
+            React.createElement("div", { style: { fontSize: 10, color: "var(--tm)", marginBottom: 10, letterSpacing: 0.5 } }, t.cs.toUpperCase()),
+            React.createElement("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" } },
+                React.createElement(Chip, { Icon: Users, value: hc.citizens, label: t.cz, col: "var(--ts)" }),
+                React.createElement(Chip, { Icon: Swords, value: `${hc.weeklyDmg}M`, label: t.cw, col: "var(--tr)" }),
+                React.createElement(Chip, { Icon: TrendingUp, value: hc.dev, label: t.cd, col: "var(--tb)" }),
+                React.createElement(Chip, { Icon: Handshake, value: `${hc.alliances}/${hc.mdp}`, label: `${t.ca}/${t.cp}`, col: "var(--tv)" }),
+                React.createElement(Chip, { Icon: Shield, value: hc.wars, label: t.cr, col: "var(--tw)" })),
+            hc.weeklyDmg > 0 && React.createElement("div", { style: { marginTop: 10 } },
+                React.createElement("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 10, color: "var(--ts)", marginBottom: 3 } },
+                    React.createElement("span", null, t.cw),
+                    React.createElement("span", null,
+                        hc.weeklyDmg,
+                        "M")),
+                React.createElement(Bar, { v: hc.weeklyDmg, max: Math.max(hc.weeklyDmg * 1.5, 100), col: "var(--fr)" }))),
+        showEdit && React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 14 } },
+            React.createElement(Fld, { label: `${t.cs} — ${hc.name}`, value: hc.name, onChange: h("name") }),
+            React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
+                React.createElement(Fld, { label: t.cz, value: hc.citizens, onChange: h("citizens"), type: "number" }),
+                React.createElement(Fld, { label: t.cw, value: hc.weeklyDmg, onChange: h("weeklyDmg"), type: "number" }),
+                React.createElement(Fld, { label: t.cd, value: hc.dev, onChange: h("dev"), type: "number" }),
+                React.createElement(Fld, { label: t.ca, value: hc.alliances, onChange: h("alliances"), type: "number" }),
+                React.createElement(Fld, { label: t.cp, value: hc.mdp, onChange: h("mdp"), type: "number" }),
+                React.createElement(Fld, { label: t.cr, value: hc.wars, onChange: h("wars"), type: "number" }))),
+        React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+            React.createElement("div", { style: { fontSize: 13, fontWeight: 500 } }, t.tt),
+            React.createElement("button", { onClick: () => setSF(!showForm), style: { padding: "3px 10px", fontSize: 11, background: showForm ? "var(--s2)" : "var(--bw)", color: showForm ? "var(--ts)" : "var(--nw)", border: `0.5px solid ${showForm ? "var(--bd)" : "var(--ow)"}`, borderRadius: 8, cursor: "pointer" } }, showForm ? t.cn_ : t.ta_)),
+        showForm && React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--ow)", padding: 14 } },
+            React.createElement("div", { style: { marginBottom: 8 } },
+                React.createElement("label", { style: { display: "block", fontSize: 11, color: "var(--ts)", marginBottom: 5 } }, t.tpr),
+                React.createElement("div", { style: { display: "flex", gap: 6 } }, [{ v: "high", l: t.ph, c: "var(--tr)" }, { v: "med", l: t.pm, c: "var(--tw)" }, { v: "low", l: t.pl, c: "var(--tb)" }].map(p => (React.createElement("button", { key: p.v, onClick: () => sNw(x => ({ ...x, priority: p.v })), style: { flex: 1, padding: 5, fontSize: 11, background: nw.priority === p.v ? "rgba(255,255,255,0.07)" : "transparent", color: p.c, border: `0.5px solid ${nw.priority === p.v ? p.c : "var(--bd)"}`, borderRadius: 6, cursor: "pointer" } }, p.l))))),
+            React.createElement("textarea", { value: nw.text, onChange: e => sNw(x => ({ ...x, text: e.target.value })), placeholder: t.tp, rows: 2, style: { width: "100%", padding: "8px 10px", fontSize: 12, border: "0.5px solid var(--bd)", borderRadius: "var(--r)", background: "var(--s0)", color: "var(--tp)", outline: "none", resize: "none", marginBottom: 8 } }),
+            React.createElement("div", { style: { display: "flex", gap: 8, justifyContent: "flex-end" } },
+                React.createElement("button", { onClick: () => setSF(false), style: { padding: "5px 12px", fontSize: 11, background: "transparent", color: "var(--ts)", border: "0.5px solid var(--bd)", borderRadius: 8, cursor: "pointer" } }, t.cn_),
+                React.createElement("button", { onClick: addTask, disabled: !nw.text.trim(), style: { padding: "5px 14px", fontSize: 11, background: "var(--fw)", color: "var(--nw)", border: "none", borderRadius: 8, cursor: "pointer" } }, t.sv))),
+        tasks.length === 0 && !showForm && React.createElement("div", { style: { textAlign: "center", padding: "20px 0", color: "var(--tm)", fontSize: 12 } }, t.te),
+        tasks.map(task => (React.createElement("div", { key: task.id, style: { display: "flex", alignItems: "flex-start", gap: 10, padding: "10px 12px", background: "var(--s1)", borderRadius: 10, border: `0.5px solid ${task.done ? "var(--bd)" : prioC[task.priority] + "44"}` } },
+            React.createElement("button", { onClick: () => setTasks(p => p.map(x => x.id === task.id ? { ...x, done: !x.done } : x)), style: { background: "transparent", border: "none", cursor: "pointer", padding: 0, flexShrink: 0, marginTop: 1 } }, task.done
+                ? React.createElement(CheckCircle2, { size: 16, color: "var(--tg)" })
+                : React.createElement("div", { style: { width: 16, height: 16, borderRadius: "50%", border: `1.5px solid ${prioC[task.priority]}` } })),
+            React.createElement("div", { style: { flex: 1 } },
+                React.createElement("div", { style: { fontSize: 12, color: task.done ? "var(--tm)" : "var(--tp)", textDecoration: task.done ? "line-through" : "none", lineHeight: 1.5 } }, task.text),
+                React.createElement("span", { style: { fontSize: 9, color: prioC[task.priority] } }, task.priority === "high" ? t.ph : task.priority === "med" ? t.pm : t.pl)),
+            React.createElement("button", { onClick: () => setTasks(p => p.filter(x => x.id !== task.id)), style: { background: "transparent", border: "none", cursor: "pointer" } },
+                React.createElement(Trash2, { size: 13, color: "var(--tm)" }))))));
+}
+/* ─── Map Tab ─────────────────────────────────────────────────── */
+function MapTab({ territories, setTerritories, lang }) {
+    const t = TR[lang];
+    const [sel, setSel] = useState(null);
+    const [form, setForm] = useState({ name: "", status: "enemy", myDmg: "", enemyDmg: "" });
+    const [editId, setEId] = useState(null);
+    const terMap = {};
+    territories.forEach(t => { terMap[t.cid] = t; });
+    const onCC = c => {
+        const ex = terMap[c.id];
+        if (ex) {
+            setEId(ex.id);
+            setForm({ name: ex.name, status: ex.status, myDmg: ex.myDmg, enemyDmg: ex.enemyDmg });
+        }
+        else {
+            setEId(null);
+            setForm({ name: c.n, status: "enemy", myDmg: "", enemyDmg: "" });
+        }
+        setSel(c);
+    };
+    const save = () => {
+        if (!sel)
+            return;
+        if (editId)
+            setTerritories(p => p.map(x => x.id === editId ? { ...x, ...form } : x));
+        else
+            setTerritories(p => [...p, { id: Date.now(), cid: sel.id, flag: sel.f, ...form }]);
+        setSel(null);
+        setEId(null);
+    };
+    const del = id => { setTerritories(p => p.filter(x => x.id !== id)); if (editId === id)
+        setSel(null); };
+    return React.createElement("div", { className: "scr", style: { padding: 14, display: "flex", flexDirection: "column", gap: 12 } },
+        React.createElement("div", { style: { fontSize: 14, fontWeight: 500 } }, t.mt),
+        React.createElement("div", { style: { borderRadius: 12, overflow: "hidden", border: "0.5px solid var(--bd)" } },
+            React.createElement("svg", { viewBox: "0 0 700 370", style: { width: "100%", display: "block", background: "#071525" } },
+                Array.from({ length: 15 }, (_, i) => i * (700 / 14)).map((x, i) => React.createElement("line", { key: `v${i}`, x1: x, y1: 0, x2: x, y2: 370, stroke: "#0d2440", strokeWidth: 0.7 })),
+                Array.from({ length: 9 }, (_, i) => i * (370 / 8)).map((y, i) => React.createElement("line", { key: `h${i}`, x1: 0, y1: y, x2: 700, y2: y, stroke: "#0d2440", strokeWidth: 0.7 })),
+                React.createElement("line", { x1: 0, y1: 185, x2: 700, y2: 185, stroke: "#163660", strokeWidth: 1 }),
+                React.createElement("line", { x1: 350, y1: 0, x2: 350, y2: 370, stroke: "#163660", strokeWidth: 1 }),
+                React.createElement("rect", { x: 90, y: 98, width: 120, height: 200, rx: 18, fill: "#0c1d30", opacity: 0.6 }),
+                React.createElement("rect", { x: 150, y: 218, width: 78, height: 148, rx: 12, fill: "#0c1d30", opacity: 0.6 }),
+                React.createElement("rect", { x: 288, y: 105, width: 125, height: 90, rx: 14, fill: "#0c1d30", opacity: 0.6 }),
+                React.createElement("rect", { x: 298, y: 165, width: 115, height: 152, rx: 14, fill: "#0c1d30", opacity: 0.6 }),
+                React.createElement("rect", { x: 390, y: 88, width: 262, height: 205, rx: 18, fill: "#0c1d30", opacity: 0.6 }),
+                React.createElement("rect", { x: 565, y: 275, width: 90, height: 72, rx: 12, fill: "#0c1d30", opacity: 0.6 }),
+                WC.map(c => {
+                    const ter = terMap[c.id];
+                    const isHome = c.id === "dz";
+                    const isSel = (sel === null || sel === void 0 ? void 0 : sel.id) === c.id;
+                    const dotC = ter ? SC[ter.status].c : isHome ? "#f59e0b" : "#1e3a5c";
+                    return React.createElement("g", { key: c.id, onClick: () => onCC(c), style: { cursor: "pointer" } },
+                        (ter || isHome) && React.createElement("circle", { cx: c.x, cy: c.y, r: isSel ? 14 : 10, fill: ter ? SC[ter.status].r : isHome ? "rgba(245,158,11,.15)" : "transparent" }),
+                        isSel && React.createElement("circle", { cx: c.x, cy: c.y, r: 9, fill: "none", stroke: "#fff", strokeWidth: 1, strokeDasharray: "3,2" }),
+                        React.createElement("circle", { cx: c.x, cy: c.y, r: ter || isHome ? 5 : 3, fill: dotC, opacity: ter || isHome ? 0.95 : 0.45 }),
+                        (ter || isHome || isSel) && React.createElement("text", { x: c.x, y: c.y + 15, textAnchor: "middle", fontSize: 9, fill: ter ? SC[ter.status].c : isHome ? "#fbbf24" : "#94a3b8" },
+                            c.f,
+                            ter && ter.myDmg ? ` ${ter.myDmg}M` : ""));
+                }),
+                Object.entries(SC).map(([s, { c, k }], i) => React.createElement("g", { key: s },
+                    React.createElement("circle", { cx: 12, cy: 20 + i * 16, r: 4, fill: c }),
+                    React.createElement("text", { x: 20, y: 25 + i * 16, fontSize: 9, fill: "#94a3b8" }, TR[lang][k]))),
+                React.createElement("circle", { cx: 12, cy: 20 + 5 * 16, r: 4, fill: "#f59e0b" }),
+                React.createElement("text", { x: 20, y: 25 + 5 * 16, fontSize: 9, fill: "#fbbf24" }, lang === "ar" ? "🇩🇿 دولتي" : "🇩🇿 Ma nation"))),
+        sel && React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--ow)", padding: 14 } },
+            React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 } },
+                React.createElement("span", { style: { fontSize: 13, fontWeight: 500 } },
+                    sel.f,
+                    " ",
+                    sel.n),
+                React.createElement("button", { onClick: () => setSel(null), style: { background: "transparent", border: "none", cursor: "pointer" } },
+                    React.createElement(X, { size: 15, color: "var(--tm)" }))),
+            React.createElement(Fld, { label: t.tn, value: form.name, onChange: v => setForm(x => ({ ...x, name: v })) }),
+            React.createElement(Sel, { label: t.ts_, value: form.status, onChange: v => setForm(x => ({ ...x, status: v })), opts: [{ v: "own", l: t.so }, { v: "ally", l: t.sal }, { v: "enemy", l: t.se }, { v: "war", l: t.sw_ }, { v: "neutral", l: t.sn }] }),
+            React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
+                React.createElement(Fld, { label: t.tmd, value: form.myDmg, onChange: v => setForm(x => ({ ...x, myDmg: v })), type: "number" }),
+                React.createElement(Fld, { label: t.ted, value: form.enemyDmg, onChange: v => setForm(x => ({ ...x, enemyDmg: v })), type: "number" })),
+            React.createElement("div", { style: { display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 4 } },
+                editId && React.createElement("button", { onClick: () => del(editId), style: { padding: "6px 10px", fontSize: 11, background: "var(--br)", color: "var(--tr)", border: "0.5px solid var(--or)", borderRadius: 8, cursor: "pointer" } }, "\uD83D\uDDD1"),
+                React.createElement("button", { onClick: save, style: { padding: "6px 18px", fontSize: 11, background: "var(--fw)", color: "var(--nw)", border: "none", borderRadius: 8, cursor: "pointer" } }, t.sv))),
+        React.createElement("div", { style: { fontSize: 13, fontWeight: 500 } },
+            t.lt,
+            " (",
+            territories.length,
+            ")"),
+        territories.length === 0 && React.createElement("div", { style: { textAlign: "center", padding: "14px 0", color: "var(--tm)", fontSize: 12 } }, t.le),
+        territories.map(ter => {
+            const sc = SC[ter.status];
+            const wp = ter.myDmg && ter.enemyDmg
+                ? ((parseFloat(ter.myDmg) / (parseFloat(ter.myDmg) + parseFloat(ter.enemyDmg))) * 100).toFixed(0)
+                : null;
+            return React.createElement("div", { key: ter.id, style: { padding: "10px 12px", background: "var(--s1)", borderRadius: 10, border: `0.5px solid ${sc.r.replace(".2)", "0.4)")}` } },
+                React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: wp ? 6 : 0 } },
+                    React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8 } },
+                        React.createElement("span", { style: { fontSize: 14 } }, ter.flag),
+                        React.createElement("span", { style: { fontSize: 12, fontWeight: 500 } }, ter.name),
+                        React.createElement("span", { style: { fontSize: 9, padding: "1px 6px", borderRadius: 8, background: sc.r, color: sc.c } }, TR[lang][sc.k])),
+                    React.createElement("button", { onClick: () => { const c = WC.find(x => x.id === ter.cid); if (c)
+                            onCC(c); }, style: { background: "transparent", border: "none", cursor: "pointer", fontSize: 12, color: "var(--tm)" } }, "\u270F\uFE0F")),
+                wp && React.createElement("div", null,
+                    React.createElement("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 10, color: "var(--ts)", marginBottom: 3 } },
+                        React.createElement("span", null,
+                            "\uD83D\uDFE2 ",
+                            ter.myDmg,
+                            "M"),
+                        React.createElement("span", { style: { color: parseInt(wp) >= 50 ? "var(--tg)" : "var(--tr)" } },
+                            wp,
+                            "%"),
+                        React.createElement("span", null,
+                            "\uD83D\uDD34 ",
+                            ter.enemyDmg,
+                            "M")),
+                    React.createElement("div", { style: { height: 4, background: "var(--s0)", borderRadius: 2, overflow: "hidden", display: "flex" } },
+                        React.createElement("div", { style: { width: `${wp}%`, background: "var(--fg)" } }),
+                        React.createElement("div", { style: { flex: 1, background: "var(--fr)" } }))));
+        }));
+}
+/* ─── Battle Tab ──────────────────────────────────────────────── */
+function BattleTab({ bt, setBt, pl, setPl, lang }) {
+    const t = TR[lang];
+    const b = k => v => setBt(x => ({ ...x, [k]: v }));
+    const p = k => v => setPl(x => ({ ...x, [k]: v }));
+    return React.createElement("div", { className: "scr", style: { padding: 14 } },
+        React.createElement("div", { style: { fontSize: 14, fontWeight: 500, marginBottom: 14 } }, t.btt),
+        React.createElement(Fld, { label: t.bn, value: bt.name, onChange: b("name") }),
+        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
+            React.createElement(Fld, { label: t.bm, value: bt.myTeam, onChange: b("myTeam") }),
+            React.createElement(Fld, { label: t.be, value: bt.enemyTeam, onChange: b("enemyTeam") }),
+            React.createElement(Fld, { label: t.bmp, value: bt.myPct, onChange: b("myPct"), type: "number" }),
+            React.createElement(Fld, { label: t.bep, value: bt.enemyPct, onChange: b("enemyPct"), type: "number" }),
+            React.createElement(Fld, { label: t.bmd, value: bt.myDmg, onChange: b("myDmg"), type: "number" }),
+            React.createElement(Fld, { label: t.bed, value: bt.enemyDmg, onChange: b("enemyDmg"), type: "number" }),
+            React.createElement(Fld, { label: t.brd, value: bt.round, onChange: b("round"), type: "number" })),
+        React.createElement(Fld, { label: t.btm, value: bt.timeLeft, onChange: b("timeLeft") }),
+        React.createElement(Sel, { label: t.bmo, value: bt.mode, onChange: b("mode"), opts: [{ v: "attack", l: `⚔ ${t.bat}` }, { v: "defense", l: `🛡 ${t.bdf}` }] }),
+        React.createElement("div", { style: { fontSize: 13, fontWeight: 500, margin: "16px 0 10px" } }, t.bmy),
+        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
+            React.createElement(Fld, { label: t.bhp, value: pl.hp, onChange: p("hp"), type: "number" }),
+            React.createElement(Fld, { label: t.ben_, value: pl.energy, onChange: p("energy"), type: "number" }),
+            React.createElement(Fld, { label: t.bwp, value: pl.weapons, onChange: p("weapons"), type: "number" }),
+            React.createElement(Fld, { label: t.bmn, value: pl.money, onChange: p("money"), type: "number" })),
+        React.createElement("div", { style: { padding: 10, background: "var(--bg)", borderRadius: "var(--r)", border: "0.5px solid var(--og)", fontSize: 11, color: "var(--tg)", marginTop: 4 } },
+            "\u2713 ",
+            t.nt));
+}
+/* ─── Profile Tab ─────────────────────────────────────────────── */
+function ProfileTab({ pf, setPf, lang, setLang, token, setToken, connSt, setConnSt, onReset }) {
+    const t = TR[lang];
+    const [saved, setSaved] = useState(false);
+    const [trying, setTrying] = useState(false);
+    const p = k => v => setPf(x => ({ ...x, [k]: v }));
+    const REF = "https://app.warera.io?referrerId=6a747510448e9e05de38defa";
+    const savePf = async () => {
+        try {
+            await window.storage.set("wb2_pf", JSON.stringify({ ...pf, lang }));
+        }
+        catch (e) { }
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2000);
+    };
+    const tryConn = async () => {
+        var _a;
+        if (!token.trim())
+            return;
+        setTrying(true);
+        setConnSt("trying");
+        const urls = ["https://api.warera.io/v1/user/me", "https://app.warera.io/api/user/me", "https://app.warera.io/api/v1/me"];
+        for (const url of urls) {
+            try {
+                const r = await fetch(url, { headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" }, signal: AbortSignal.timeout(5000) });
+                if (r.ok) {
+                    setConnSt("ok");
+                    setTrying(false);
+                    return;
+                }
+            }
+            catch (e) {
+                if (((_a = e === null || e === void 0 ? void 0 : e.message) === null || _a === void 0 ? void 0 : _a.includes("Failed to fetch")) || (e === null || e === void 0 ? void 0 : e.name) === "TypeError") {
+                    setConnSt("cors");
+                    setTrying(false);
+                    return;
+                }
+            }
+        }
+        setConnSt("cors");
+        setTrying(false);
+    };
+    return React.createElement("div", { className: "scr", style: { padding: 14, display: "flex", flexDirection: "column", gap: 14 } },
+        React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 12 } },
+            React.createElement("div", { style: { fontSize: 11, color: "var(--ts)", marginBottom: 8 } },
+                "\uD83C\uDF10 ",
+                t.lgs),
+            React.createElement("div", { style: { display: "flex", gap: 7 } }, ["ar", "fr", "en"].map(l => React.createElement("button", { key: l, onClick: () => { setLang(l); setPf(x => ({ ...x, lang: l })); }, style: { flex: 1, padding: "6px", fontSize: 12, fontWeight: 500, background: lang === l ? "var(--fw)" : "transparent", color: lang === l ? "var(--nw)" : "var(--ts)", border: `0.5px solid ${lang === l ? "var(--fw)" : "var(--bd)"}`, borderRadius: 10, cursor: "pointer" } }, l === "ar" ? "عربي" : l === "fr" ? "Français" : "English")))),
+        React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 14 } },
+            React.createElement("div", { style: { fontSize: 13, fontWeight: 500, marginBottom: 12 } }, t.ptt),
+            React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
+                React.createElement(Fld, { label: t.su, value: pf.username, onChange: p("username") }),
+                React.createElement(Fld, { label: t.si, value: pf.gameId, onChange: p("gameId") }),
+                React.createElement(Fld, { label: t.sc, value: pf.country, onChange: p("country") }),
+                React.createElement(Fld, { label: t.sd, value: pf.discord, onChange: p("discord") })),
+            React.createElement(Fld, { label: t.sm, value: pf.ingame, onChange: p("ingame") }),
+            React.createElement("div", { style: { display: "flex", gap: 8, justifyContent: "space-between", marginTop: 4 } },
+                React.createElement("button", { onClick: onReset, style: { padding: "5px 12px", fontSize: 11, background: "transparent", color: "var(--ts)", border: "0.5px solid var(--bd)", borderRadius: 8, cursor: "pointer" } }, t.prs),
+                React.createElement("button", { onClick: savePf, style: { padding: "5px 18px", fontSize: 11, background: "var(--fw)", color: "var(--nw)", border: "none", borderRadius: 8, cursor: "pointer" } }, saved ? t.psd : t.psv))),
+        React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 14 } },
+            React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 10 } },
+                connSt === "ok" ? React.createElement(Wifi, { size: 14, color: "var(--tg)" }) : React.createElement(WifiOff, { size: 14, color: "var(--tm)" }),
+                React.createElement("span", { style: { fontSize: 13, fontWeight: 500 } }, t.gct),
+                connSt === "ok" && React.createElement("span", { style: { fontSize: 10, color: "var(--tg)" } }, t.gok),
+                connSt === "cors" && React.createElement("span", { style: { fontSize: 10, color: "var(--tr)" } }, t.gcr)),
+            React.createElement("div", { style: { fontSize: 11, color: "var(--tw)", marginBottom: 10, padding: "8px 10px", background: "var(--bw)", borderRadius: 8, border: "0.5px solid var(--ow)" } }, t.gci),
+            [t.gs1, t.gs2, t.gs3, t.gs4, t.gs5].map((s, i) => React.createElement("div", { key: i, style: { fontSize: 11, color: i === 4 ? "var(--ts)" : "var(--tm)", marginBottom: 4 } }, s)),
+            React.createElement("div", { style: { display: "flex", gap: 7, marginTop: 6 } },
+                React.createElement("input", { value: token, onChange: e => setToken(e.target.value), placeholder: "eyJhbGci...", style: { flex: 1, padding: "7px 10px", fontSize: 11, border: "0.5px solid var(--bd)", borderRadius: "var(--r)", background: "var(--s0)", color: "var(--tp)", outline: "none", fontFamily: "monospace" } }),
+                React.createElement("button", { onClick: tryConn, disabled: trying || !token.trim(), style: { padding: "7px 14px", fontSize: 11, background: "var(--fb)", color: "var(--ob)", border: "none", borderRadius: 8, cursor: "pointer", flexShrink: 0 } }, trying ? t.gtg : t.gtr))),
+        React.createElement("div", { style: { background: "var(--s1)", borderRadius: 12, border: "0.5px solid var(--bd)", padding: 14 } },
+            React.createElement("div", { style: { fontSize: 11, color: "var(--ts)", marginBottom: 6 } }, t.prf),
+            React.createElement("div", { style: { display: "flex", gap: 7, alignItems: "center" } },
+                React.createElement("div", { style: { flex: 1, padding: "7px 10px", fontSize: 10, background: "var(--s0)", borderRadius: "var(--r)", border: "0.5px solid var(--bd)", color: "var(--ts)", fontFamily: "monospace", overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" } }, REF),
+                React.createElement("button", { onClick: () => { var _a; return (_a = navigator.clipboard) === null || _a === void 0 ? void 0 : _a.writeText(REF); }, style: { padding: "7px 10px", background: "var(--s2)", border: "0.5px solid var(--bd)", borderRadius: "var(--r)", cursor: "pointer" } },
+                    React.createElement(Copy, { size: 13, color: "var(--ts)" })))));
+}
+/* ─── Main ────────────────────────────────────────────────────── */
+function WarEraAI() {
+    const [lang, setLang] = useState("ar");
+    const [pf, setPf] = useState({ username: "", gameId: "", country: "الجزائر", discord: "", ingame: "", isSetup: false, lang: "ar" });
+    const [pl, setPl] = useState({ hp: 130, energy: 60, weapons: 622, money: 20, totalDmg: 613040, weeklyDmg: 152, land: 6, xp: 11850 });
+    const [bt, setBt] = useState({ name: "Eastern Algerian Sahara", myTeam: "🇩🇿 الجزائر", enemyTeam: "🇵🇹 البرتغال", myPct: 46.46, enemyPct: 53.54, myDmg: 2.5, enemyDmg: 3.4, round: 2, timeLeft: "2h57m", mode: "attack" });
+    const [hc, setHc] = useState({ name: "الجزائر", flag: "🇩🇿", citizens: 0, weeklyDmg: 0, dev: 0, alliances: 0, mdp: 0, wars: 0 });
+    const [tasks, setTasks] = useState([]);
+    const [territories, setTerritories] = useState([]);
+    const [chat, setChat] = useState([]);
+    const [input, setInput] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [tab, setTab] = useState("ai");
+    const [token, setToken] = useState("");
+    const [connSt, setConnSt] = useState("idle");
+    const chatEnd = useRef(null);
+    useEffect(() => {
+        const s = document.createElement("style");
+        s.textContent = CSS;
+        document.head.appendChild(s);
+        return () => document.head.removeChild(s);
+    }, []);
+    useEffect(() => {
+        (async () => { try {
+            const r = await window.storage.get("wb2_pf");
+            if (r) {
+                const d = JSON.parse(r.value);
+                setPf(d);
+                if (d.lang)
+                    setLang(d.lang);
+            }
+        }
+        catch (e) { } })();
+    }, []);
+    useEffect(() => {
+        if (pf.isSetup && chat.length === 0) {
+            const u = pf.username || "لاعب";
+            const intros = {
+                ar: `**WARBOT v2 جاهز!** 🎯\n\nأهلاً **${u}** — دولتك: ${pf.country || "؟"}\n\nالمعركة الحالية: **${bt.name}**\n- ${bt.myTeam}: ${bt.myPct}% مقابل ${bt.enemyTeam}: ${bt.enemyPct}%\n- الوضع: ${bt.myPct > bt.enemyPct ? "✅ متقدم" : "⚠️ متأخر"}\n\nاستخدم الأزرار السريعة أو اكتب سؤالك مباشرة.`,
+                fr: `**WARBOT v2 prêt!** 🎯\n\nBonjour **${u}** — Pays: ${pf.country || "?"}\n\nBataille: **${bt.name}**\n- ${bt.myTeam}: ${bt.myPct}% vs ${bt.enemyTeam}: ${bt.enemyPct}%\n- ${bt.myPct > bt.enemyPct ? "✅ En avance" : "⚠️ En retard"}\n\nUtilise les boutons ou pose ta question.`,
+                en: `**WARBOT v2 ready!** 🎯\n\nHello **${u}** — Country: ${pf.country || "?"}\n\nBattle: **${bt.name}**\n- ${bt.myTeam}: ${bt.myPct}% vs ${bt.enemyTeam}: ${bt.enemyPct}%\n- ${bt.myPct > bt.enemyPct ? "✅ Winning" : "⚠️ Losing"}\n\nUse quick buttons or type your question.`,
+            };
+            setChat([{ role: "ai", text: intros[lang] || intros.ar }]);
+        }
+    }, [pf.isSetup]);
+    useEffect(() => { var _a; (_a = chatEnd.current) === null || _a === void 0 ? void 0 : _a.scrollIntoView({ behavior: "smooth" }); }, [chat, loading]);
+    const ask = useCallback(async (msg) => {
+        if (!(msg === null || msg === void 0 ? void 0 : msg.trim()) || loading)
+            return;
+        const q = msg.trim();
+        setInput("");
+        setChat(c => [...c, { role: "user", text: q }]);
+        setLoading(true);
+        try {
+            const sm = await claude.use("sample");
+            if (!sm)
+                throw { code: "absent" };
+            const o = await sm(buildSYS(lang, pf, pl, bt, hc, tasks) + "\n\n[السؤال]\n" + q, { modelTier: "quick", cache: false });
+            setChat(c => [...c, { role: "ai", text: o.text || "حدث خطأ في الاستجابة." }]);
+        }
+        catch (e) {
+            setChat(c => [...c, { role: "ai", text: e && e.code === "not_granted" ? "لم تسمح باستخدام Claude. اضغط سماح عند ظهور الطلب ثم أعد المحاولة." : "تعذّر الحصول على الرد. أعد المحاولة بعد لحظات." }]);
+        }
+        finally {
+            setLoading(false);
+        }
+    }, [loading, lang, pf, pl, bt, hc, tasks]);
+    const onSetupDone = async (f) => {
+        const d = { ...f, isSetup: true, lang };
+        setPf(d);
+        try {
+            await window.storage.set("wb2_pf", JSON.stringify(d));
+        }
+        catch (e) { }
+    };
+    const TABS = [
+        { id: "ai", Icon: Bot, l: (t) => t.ta }, { id: "country", Icon: Flag, l: (t) => t.tc },
+        { id: "map", Icon: Map, l: (t) => t.tm_ }, { id: "battle", Icon: Sword, l: (t) => t.tb_ },
+        { id: "profile", Icon: User, l: (t) => t.tp_ },
+    ];
+    const t = TR[lang];
+    const win = bt.myPct > bt.enemyPct;
+    if (!pf.isSetup)
+        return (React.createElement("div", { style: { height: "100%", display: "flex", flexDirection: "column", background: "var(--s0)", color: "var(--tp)", fontFamily: "var(--f)" } },
+            React.createElement(Setup, { onDone: onSetupDone, lang: lang, setLang: setLang })));
+    return React.createElement("div", { style: { height: "100%", display: "flex", flexDirection: "column", background: "var(--s0)", color: "var(--tp)", fontFamily: "var(--f)" } },
+        React.createElement("div", { style: { padding: "8px 12px", borderBottom: "0.5px solid var(--bd)", display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--s1)", flexShrink: 0 } },
+            React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 9 } },
+                React.createElement("div", { style: { width: 32, height: 32, borderRadius: "var(--r)", background: "var(--bw)", border: "0.5px solid var(--ow)", display: "flex", alignItems: "center", justifyContent: "center" } },
+                    React.createElement(Sword, { size: 16, color: "var(--tw)" })),
+                React.createElement("div", null,
+                    React.createElement("div", { style: { fontWeight: 500, fontSize: 13 } }, "WARBOT v2"),
+                    React.createElement("div", { style: { fontSize: 9, color: "var(--tm)" } },
+                        "War Era \u00B7 ",
+                        pf.country))),
+            React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 8 } },
+                React.createElement("div", { style: { textAlign: "right" } },
+                    React.createElement("div", { style: { fontSize: 12, fontWeight: 500 } }, pf.username),
+                    React.createElement("div", { style: { fontSize: 9, color: "var(--tm)" } },
+                        "HP ",
+                        pl.hp,
+                        "% \u00B7 \u26A1",
+                        pl.energy,
+                        " \u00B7 ",
+                        win ? t.iw : t.il)),
+                React.createElement("div", { style: { width: 26, height: 26, borderRadius: "50%", background: win ? "var(--bg)" : "var(--br)", border: `0.5px solid ${win ? "var(--og)" : "var(--or)"}`, display: "flex", alignItems: "center", justifyContent: "center" } }, win ? React.createElement(CheckCircle2, { size: 13, color: "var(--tg)" }) : React.createElement(AlertTriangle, { size: 13, color: "var(--tr)" })))),
+        React.createElement("div", { style: { flex: 1, overflow: "hidden", display: "flex", flexDirection: "column", minHeight: 0 } },
+            tab === "ai" && React.createElement(AITab, { chat: chat, ask: ask, loading: loading, input: input, setInput: setInput, chatEnd: chatEnd, lang: lang }),
+            tab === "country" && React.createElement(CountryTab, { hc: hc, setHc: setHc, tasks: tasks, setTasks: setTasks, lang: lang }),
+            tab === "map" && React.createElement(MapTab, { territories: territories, setTerritories: setTerritories, lang: lang }),
+            tab === "battle" && React.createElement(BattleTab, { bt: bt, setBt: setBt, pl: pl, setPl: setPl, lang: lang }),
+            tab === "profile" && React.createElement(ProfileTab, { pf: pf, setPf: setPf, lang: lang, setLang: setLang, token: token, setToken: setToken, connSt: connSt, setConnSt: setConnSt, onReset: () => { setPf(x => ({ ...x, isSetup: false })); setChat([]); } })),
+        React.createElement("div", { style: { display: "flex", borderTop: "0.5px solid var(--bd)", background: "var(--s1)", flexShrink: 0 } }, TABS.map(({ id, Icon, l }) => (React.createElement("button", { key: id, onClick: () => setTab(id), style: { flex: 1, background: "transparent", border: "none", padding: "8px 0 5px", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 } },
+            React.createElement(Icon, { size: 18, color: tab === id ? "var(--tw)" : "var(--tm)" }),
+            React.createElement("span", { style: { fontSize: 9, color: tab === id ? "var(--tw)" : "var(--tm)" } }, l(t)),
+            tab === id && React.createElement("div", { style: { width: 14, height: 2, background: "var(--fw)", borderRadius: 1 } }))))));
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(WarEraAI));
+})();</script></body></html>
