@@ -20,7 +20,7 @@
 ├─ ARCHITECTURE.md
 ├─ css/app.css         الألوان (متغيرات :root) والجداول والتبويبات
 └─ js/
-   ├─ main.js          التبويبات وحالة ��للاعب
+   ├─ main.js          التبويبات وحالة اللاعب
    ├─ api.js           call() وunwrap() وحد المعدل
    ├─ store.js         localStorage آمن (try/catch)
    ├─ ui.js            el() وtable() وflat() وfilterable() وlistTable()

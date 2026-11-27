@@ -1,16 +1,21 @@
-# WARBOT · War Era dashboard
+# غرفة عمليات WARBOT
 
-Arabic/English static dashboard for reading and organizing War Era information. The UI includes overview, an illustrative editable world tracker, battles, country, military unit, player, market, inventory, production, local missions, diplomacy notes, rankings, events, news, and settings.
+لوحة قراءة وتحليل لبيانات War Era. لا تنفذ أي فعل داخل اللعبة. ملف واحد `index.html` بلا خادم ولا تثبيت.
 
-## Run / publish
+## النشر على GitHub Pages
+1. ارفع كل ملفات المشروع إلى جذر المستودع على الفرع `main`.
+2. من Settings ثم Pages: اجعل Source هو **GitHub Actions**.
+3. كل push إلى `main` يشغّل فحص الصياغة واختبار الدخان، ثم ينشر الموقع إن نجحا.
 
-Open `index.html` in a modern browser. There is no build step. To host with GitHub Pages, configure the repository to deploy the `main` branch from `/ (root)` in **Settings → Pages**.
+## الاختبار محلياً
+`npm install` ثم `npx playwright install chromium` ثم `npm test`.
 
-## Data and limitations
+## تغطية الواجهة
+تغطي الأقسام معظم الإجراءات الموثقة: اللاعب والدولة والوحدة والسوق والمعارك (مع البيانات الحية) والوحدات والشركات والمزادات والمقالات والحكومة والمواطنين والتجهيزات. وما لم يُخصص له قسم يفتحه «مستكشف البيانات».
 
-- Known read-only tRPC calls are used for player, country, military unit, item prices, and active battles. The game controls endpoint availability, response shape, CORS, and identifiers.
-- Other sections are navigational or local organization views unless you import JSON you obtained from a source you control. No fake live data is shown.
-- The world panel is an illustrative, editable tracker, not the official War Era map, geographic boundaries, or live control information.
-- Analysis signals are local rules, not a hosted LLM. GitHub Pages cannot safely store server-side AI credentials; a real AI integration requires a secure backend.
-- Optional API keys are stored in browser local storage and sent only to the configured War Era API endpoint. Do not use shared devices or commit credentials.
-- The app is read-only and does not automate combat, market orders, or other in-game actions.
+## ملاحظات
+- كل لاعب يتصل بواجهة War Era من متصفحه، فيبقى حد الطلبات لكل لاعب لا للموقع كله.
+- مفتاح API اختياري ويُحفظ في متصفح اللاعب فقط. لا تضعه داخل الملف.
+- الخريطة تحمّل d3 وحدود الدول من cdn.jsdelivr.net، فتحتاج اتصالاً بالإنترنت.
+- الأقسام تستعمل الإجراءات الموثقة، عدا `user.getUserSkills` فغير موثق رسمياً.
+- راجع شروط اللعبة قبل نشر الموقع علناً.
