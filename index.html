@@ -34,11 +34,13 @@
 
     <section id="who" class="player-bar" aria-label="البحث عن لاعب">
       <div class="player-search-block">
-        <label for="q">ابحث عن لاعب بالاسم أو المعرّف أو رابط الحساب</label>
+        <label for="q">ابحث عن أي لاعب بالاسم أو معرّف الحساب أو رابطه</label>
         <form id="find" class="search-row">
-          <input id="q" autocomplete="off" aria-label="اسم اللاعب أو معرّفه أو رابط حسابه" placeholder="اكتب اسم اللاعب أو رابط حسابه…">
+          <input id="q" autocomplete="off" aria-label="اسم اللاعب أو معرّفه أو رابط حسابه" placeholder="اكتب اسم اللاعب أو معرّفه أو رابط حسابه…">
           <button class="go primary" type="submit">بحث</button>
+          <button id="clear-player" class="clear-player" type="button">مسح الاختيار</button>
         </form>
+        <small class="input-hint">استخدم الاسم أو المعرّف العام أو رابط الملف الشخصي فقط. لا تدخل كلمة المرور أو بيانات الدخول.</small>
       </div>
       <p id="current" class="current-player" role="status" aria-live="polite"></p>
       <div id="results" class="player-results" aria-live="polite"></div>
@@ -55,7 +57,7 @@
         </section>
         <section class="side-card">
           <h2>طريقة الاستخدام</h2>
-          <p>اختر لاعبًا، ثم افتح أحد أقسام التحليل. النتائج تعتمد على البيانات المتاحة من واجهة اللعبة.</p>
+          <p>ابحث عن أي لاعب، ثم افتح أحد أقسام التحليل. النتائج والروابط تتحدث بحسب بيانات اللاعب المختار.</p>
         </section>
       </aside>
 
@@ -86,14 +88,14 @@
         </section>
         <section class="side-card">
           <h2>صفحات اللاعب</h2>
-          <p>تفتح الصفحات التالية بمعرّف اللاعب المختار عند توفره من بيانات الحساب.</p>
+          <p>تُنشأ الروابط باستخدام معرّف اللاعب المختار فقط.</p>
           <div id="player-links" class="player-links"></div>
         </section>
       </aside>
     </div>
 
     <footer class="page-footer">
-      <a href="https://app.warera.io?referrerId=6a747510448e9e05de38defa" target="_blank" rel="noopener">فتح War Era</a>
+      <a href="https://app.warera.io" target="_blank" rel="noopener">فتح War Era</a>
     </footer>
   </div>
   <script type="module" src="js/main.js"></script>

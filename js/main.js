@@ -28,12 +28,25 @@ const tabs = [
 const $ = id => document.getElementById(id);
 let selectedTab = 'overview';
 let searchGeneration = 0;
-let selectedPlayer = getPlayer();
+const cachedPlayer = getPlayer();
+let selectedPlayer = cachedPlayer && PLAYER_ID.test(cachedPlayer.id) ? cachedPlayer : null;
 
 function getPlayerId(query) {
   const value = query.trim();
   if (PLAYER_ID.test(value)) return value;
-  return value.match(/(?:referrerId=|\/user\/)([a-f\d]{24})(?![a-f\d])/i)?.[1] ?? null;
+  if (!/^https?:\/\//i.test(value)) return null;
+
+  try {
+    const url = new URL(value);
+    if (url.hostname !== 'app.warera.io') return null;
+    const profileId = url.pathname.match(/^\/user\/([a-f\d]{24})(?:\/|$)/i)?.[1];
+    if (profileId) return profileId;
+    // رابط الإحالة يعرّف صاحب الإحالة، وليس اللاعب الذي أحاله.
+    const referrerId = url.searchParams.get('referrerId');
+    return referrerId && PLAYER_ID.test(referrerId) ? referrerId : null;
+  } catch {
+    return null;
+  }
 }
 
 function playerRecord(user) {
@@ -41,13 +54,14 @@ function playerRecord(user) {
   if (typeof id !== 'string' || !PLAYER_ID.test(id)) {
     throw new Error('لم يتضمن رد اللعبة معرّف لاعب صالحاً.');
   }
+  const entityLinks = buildEntityLinks(user);
   return {
     id,
     name: typeof user.username === 'string' ? user.username : id,
-    country: typeof user.country === 'string' ? user.country : null,
-    mu: typeof user.mu === 'string' ? user.mu : null,
-    countryId: buildEntityLinks(user).countryId,
-    partyId: buildEntityLinks(user).partyId,
+    country: user.country ?? null,
+    mu: user.mu ?? user.party ?? null,
+    countryId: entityLinks.countryId,
+    partyId: entityLinks.partyId,
   };
 }
 
@@ -55,9 +69,16 @@ function updateEntityLinks() {
   const container = $('entity-links');
   if (!container) return;
   container.replaceChildren();
-  const links = buildEntityLinks({ country: selectedPlayer?.countryId ?? selectedPlayer?.country, party: selectedPlayer?.partyId ?? selectedPlayer?.mu });
+  const links = buildEntityLinks({
+    country: selectedPlayer?.countryId ?? selectedPlayer?.country,
+    party: selectedPlayer?.partyId ?? selectedPlayer?.mu,
+  });
   appendEntityLinks(container, links);
-  if (!container.childElementCount) container.append(el('span', 'تظهر الروابط عند توفر معرّفات صالحة في بيانات اللاعب.', 'entity-empty'));
+  if (!container.childElementCount) {
+    container.append(el('span', selectedPlayer
+      ? 'لا تتوفر معرّفات صالحة للدولة أو الحزب في بيانات هذا اللاعب.'
+      : 'اختر لاعبًا أولًا لعرض روابطه.', 'entity-empty'));
+  }
 
   const playerLinks = $('player-links');
   if (!playerLinks) return;
@@ -66,7 +87,11 @@ function updateEntityLinks() {
     playerLinks.append(el('span', 'اختر لاعبًا أولًا.', 'entity-empty'));
     return;
   }
-  for (const [label, path] of [['المهارات', 'skills'], ['المهام', 'missions'], ['الإنجازات', 'milestones'], ['الدوري', 'league'], ['المعاملات', 'transactions'], ['الشركات', 'companies'], ['المقالات', 'articles'], ['الإعدادات', 'settings']]) {
+  for (const [label, path] of [
+    ['المهارات', 'skills'], ['المهام', 'missions'], ['الإنجازات', 'milestones'],
+    ['الدوري', 'league'], ['المعاملات', 'transactions'], ['الشركات', 'companies'],
+    ['المقالات', 'articles'], ['الإعدادات', 'settings'],
+  ]) {
     const link = el('a', label, 'side-link');
     link.href = `https://app.warera.io/user/${encodeURIComponent(selectedPlayer.id)}/${path}`;
     link.target = '_blank';
@@ -79,7 +104,7 @@ function updateCurrent(message = '') {
   const status = $('current');
   status.textContent = selectedPlayer
     ? `اللاعب المختار: ${selectedPlayer.name || selectedPlayer.id}${message ? ` — ${message}` : ''}`
-    : message || 'اختر لاعباً لعرض الأقسام المرتبطة بحسابه.';
+    : message || 'ابحث عن لاعب لعرض الأقسام المرتبطة بحسابه.';
 }
 
 function showTab(tabId) {
@@ -94,7 +119,7 @@ function showTab(tabId) {
   const out = $('out');
   out.replaceChildren();
   if (tab.needsPlayer && !selectedPlayer) {
-    out.append(el('p', 'اختر لاعباً أولاً لعرض هذا القسم.'));
+    out.append(el('p', 'ابحث عن لاعب أولًا لعرض هذا القسم.'));
     return;
   }
   out.append(el('h2', tab.title));
@@ -144,14 +169,14 @@ async function findPlayer(query) {
       return;
     }
     if (/https?:\/\/|warera\.io/i.test(query)) {
-      throw new Error('لم أجد معرّف لاعب في الرابط. استخدم رابط الحساب أو رابط الإحالة.');
+      throw new Error('الرابط غير صالح. استخدم رابط ملف app.warera.io/user/… أو أدخل المعرّف العام.');
     }
     if (query.trim().length < 2) throw new Error('اكتب حرفين على الأقل للبحث بالاسم.');
 
     const result = await call('search.searchAnything', { searchText: query.trim() });
     const ids = getSearchIds(result);
-    if (!ids) throw new Error('صيغة نتيجة البحث غير معروفة. جرّب رابط الحساب أو الإحالة.');
-    const candidates = ids.filter(value => typeof value === 'string' && PLAYER_ID.test(value)).slice(0, 8);
+    if (!ids) throw new Error('صيغة نتيجة البحث غير معروفة. جرّب معرّف اللاعب أو رابط ملفه.');
+    const candidates = [...new Set(ids.filter(value => typeof value === 'string' && PLAYER_ID.test(value)))].slice(0, 8);
     if (!candidates.length) throw new Error('لم يعثر البحث على لاعبين بهذا الاسم.');
 
     const settled = await Promise.allSettled(candidates.map(lookupById));
@@ -195,6 +220,19 @@ $('find').addEventListener('submit', event => {
   event.preventDefault();
   const query = $('q').value.trim();
   if (query) void findPlayer(query);
+});
+
+$('clear-player')?.addEventListener('click', () => {
+  searchGeneration += 1;
+  selectedPlayer = null;
+  setPlayer(null);
+  $('q').value = '';
+  $('msg').textContent = '';
+  $('results').replaceChildren();
+  updateCurrent();
+  updateEntityLinks();
+  showTab(selectedTab);
+  $('q').focus();
 });
 
 renderTabs();
