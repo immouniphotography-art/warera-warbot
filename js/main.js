@@ -1,6 +1,7 @@
 import { call } from './api.js';
 import { getPlayer, setPlayer, logError } from './store.js';
 import { el } from './ui.js';
+import { appendEntityLinks, buildEntityLinks } from './entity-links.js';
 
 const PLAYER_ID = /^[a-f\d]{24}$/i;
 const tabs = [
@@ -45,7 +46,33 @@ function playerRecord(user) {
     name: typeof user.username === 'string' ? user.username : id,
     country: typeof user.country === 'string' ? user.country : null,
     mu: typeof user.mu === 'string' ? user.mu : null,
+    countryId: buildEntityLinks(user).countryId,
+    partyId: buildEntityLinks(user).partyId,
   };
+}
+
+function updateEntityLinks() {
+  const container = $('entity-links');
+  if (!container) return;
+  container.replaceChildren();
+  const links = buildEntityLinks({ country: selectedPlayer?.countryId ?? selectedPlayer?.country, party: selectedPlayer?.partyId ?? selectedPlayer?.mu });
+  appendEntityLinks(container, links);
+  if (!container.childElementCount) container.append(el('span', 'تظهر الروابط عند توفر معرّفات صالحة في بيانات اللاعب.', 'entity-empty'));
+
+  const playerLinks = $('player-links');
+  if (!playerLinks) return;
+  playerLinks.replaceChildren();
+  if (!selectedPlayer) {
+    playerLinks.append(el('span', 'اختر لاعبًا أولًا.', 'entity-empty'));
+    return;
+  }
+  for (const [label, path] of [['المهارات', 'skills'], ['المهام', 'missions'], ['الإنجازات', 'milestones'], ['الدوري', 'league'], ['المعاملات', 'transactions'], ['الشركات', 'companies'], ['المقالات', 'articles'], ['الإعدادات', 'settings']]) {
+    const link = el('a', label, 'side-link');
+    link.href = `https://app.warera.io/user/${encodeURIComponent(selectedPlayer.id)}/${path}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    playerLinks.append(link);
+  }
 }
 
 function updateCurrent(message = '') {
@@ -160,6 +187,7 @@ function choosePlayer(player) {
   $('results').replaceChildren();
   $('q').value = player.name;
   updateCurrent();
+  updateEntityLinks();
   showTab(selectedTab);
 }
 
@@ -171,4 +199,5 @@ $('find').addEventListener('submit', event => {
 
 renderTabs();
 updateCurrent();
+updateEntityLinks();
 showTab(selectedTab);
