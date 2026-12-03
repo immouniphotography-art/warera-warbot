@@ -1,103 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071523">
-  <title>غرفة عمليات WARBOT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warera_revo Bot — النسخة النهائية لـ Cloudflare Pages</title>
+  <meta name="theme-color" content="#F59E0B" />
+  <link rel="icon" type="image/jpeg" href="/1795970383715.jpg" />
+  <link rel="apple-touch-icon" href="/1795970383715.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="war-shell">
-    <header class="game-header">
-      <div class="brand-block">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <div>
-          <h1>غرفة عمليات WARBOT</h1>
-          <p>قراءة وتحليل فقط — لا ينفذ البرنامج أفعالًا داخل اللعبة</p>
-        </div>
-      </div>
-      <div class="status-capsules" aria-label="حالة البرنامج">
-        <span class="status-capsule"><span class="status-dot" aria-hidden="true"></span>لوحة تحليل</span>
-        <span class="status-capsule gold">قراءة فقط</span>
-      </div>
-      <nav class="quick-links" aria-label="روابط War Era">
-        <a href="https://app.warera.io/events" target="_blank" rel="noopener">الفعاليات</a>
-        <a href="https://app.warera.io/feed" target="_blank" rel="noopener">الخلاصة</a>
-        <a href="https://app.warera.io/rankings" target="_blank" rel="noopener">الترتيب</a>
-        <a href="https://app.warera.io/news" target="_blank" rel="noopener">الأخبار</a>
-      </nav>
-    </header>
-
-    <section id="who" class="player-bar" aria-label="البحث عن لاعب">
-      <div class="player-search-block">
-        <label for="q">ابحث عن أي لاعب بالاسم أو معرّف الحساب أو رابطه</label>
-        <form id="find" class="search-row">
-          <input id="q" autocomplete="off" aria-label="اسم اللاعب أو معرّفه أو رابط حسابه" placeholder="اكتب اسم اللاعب أو معرّفه أو رابط حسابه…">
-          <button class="go primary" type="submit">بحث</button>
-          <button id="clear-player" class="clear-player" type="button">مسح الاختيار</button>
-        </form>
-        <small class="input-hint">استخدم الاسم أو المعرّف العام أو رابط الملف الشخصي فقط. لا تدخل كلمة المرور أو بيانات الدخول.</small>
-      </div>
-      <p id="current" class="current-player" role="status" aria-live="polite"></p>
-      <div id="results" class="player-results" aria-live="polite"></div>
-    </section>
-
-    <div class="game-layout">
-      <aside class="side-panel" aria-label="روابط اللعبة">
-        <section class="side-card">
-          <h2>روابط سريعة</h2>
-          <a class="side-link" href="https://app.warera.io/events" target="_blank" rel="noopener">الفعاليات</a>
-          <a class="side-link" href="https://app.warera.io/feed" target="_blank" rel="noopener">الخلاصة</a>
-          <a class="side-link" href="https://app.warera.io/shop" target="_blank" rel="noopener">المتجر</a>
-          <a class="side-link" href="https://app.warera.io/rules" target="_blank" rel="noopener">القوانين</a>
-        </section>
-        <section class="side-card">
-          <h2>طريقة الاستخدام</h2>
-          <p>ابحث عن أي لاعب، ثم افتح أحد أقسام التحليل. النتائج والروابط تتحدث بحسب بيانات اللاعب المختار.</p>
-        </section>
-      </aside>
-
-      <main class="command-center">
-        <nav id="tabs" class="tabs" role="tablist" aria-label="أقسام التحليل"></nav>
-        <section class="work-panel" aria-label="منطقة العمل">
-          <div id="tools" class="tool-row">
-            <button class="go" id="load" type="button">جلب البيانات</button>
-            <a id="raw" class="tool-link" target="_blank" rel="noopener">فتح رد اللعبة الخام</a>
-          </div>
-          <p id="msg" class="status" role="status" aria-live="polite"></p>
-          <div id="out" class="output-panel" tabindex="0"></div>
-          <details id="manual" class="manual-panel">
-            <summary>إدخال يدوي عند تعذّر الاتصال</summary>
-            <p>افتح رد اللعبة الخام، وانسخ النص الظاهر، ثم الصقه هنا لعرضه.</p>
-            <textarea id="paste" aria-label="رد اللعبة" rows="6"></textarea>
-            <div class="row"><button id="show" type="button">عرض النص الملصق</button></div>
-          </details>
-        </section>
-      </main>
-
-      <aside class="intel-panel" aria-label="بيانات اللاعب والكيانات">
-        <section class="side-card">
-          <h2>اللاعب المحدد</h2>
-          <div class="avatar-glyph" aria-hidden="true">◉</div>
-          <p class="selected-note">اختر لاعبًا لعرض روابط كياناته الحالية.</p>
-          <div id="entity-links" class="entity-links" aria-live="polite"></div>
-        </section>
-        <section class="side-card">
-          <h2>صفحات اللاعب</h2>
-          <p>تُنشأ الروابط باستخدام معرّف اللاعب المختار فقط.</p>
-          <div id="player-links" class="player-links"></div>
-        </section>
-      </aside>
-    </div>
-
-    <footer class="page-footer">
-      <a href="https://app.warera.io" target="_blank" rel="noopener">فتح War Era</a>
-    </footer>
-  </div>
-  <script type="module" src="js/main.js"></script>
+  <div id="app"></div>
+  <script type="module" src="/main.js"></script>
 </body>
 </html>
